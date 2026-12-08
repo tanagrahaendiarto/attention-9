@@ -1,0 +1,70 @@
+import Image from "next/image";
+import Link from "next/link";
+import symbol from "@assets/04-logo-simbol.png";
+import strip from "@assets/08-tipografi-1.png";
+import { attention } from "@/content/attention";
+import { TicketAction } from "./external-action";
+import { Icon } from "./icon";
+import { MobileNav } from "./mobile-nav";
+
+const sections = [
+  { id: "tentang", label: "Tentang" },
+  { id: "rangkaian", label: "Rangkaian Acara" },
+  { id: "lomba", label: "Lomba" },
+  { id: "tiket", label: "Tiket" },
+  { id: "faq", label: "FAQ" },
+  { id: "kontak", label: "Kontak" },
+];
+
+export function SiteHeader({ home = false }: { home?: boolean }) {
+  const items = sections.map(({ id, label }) => ({
+    href: home || id === "kontak" ? `#${id}` : `/#${id}`,
+    label,
+  }));
+
+  return (
+    <header className="site-header">
+      <div className="shell header-inner">
+        <Link className="brand" href="/" aria-label="Attention 9.0 — Beranda">
+          <Image className="brand-symbol" src={symbol} alt="" sizes="46px" />
+          <Image className="brand-strip" src={strip} alt="" sizes="(max-width: 959px) 88px, 126px" />
+        </Link>
+        <nav className="desktop-nav" aria-label="Navigasi utama">
+          {items.map(({ href, label }) => (
+            href.startsWith("#")
+              ? <a key={href} href={href}>{label}</a>
+              : <Link key={href} href={href}>{label}</Link>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <TicketAction compact />
+          <MobileNav items={items} />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  const { official, instagram } = attention.contact;
+
+  return (
+    <footer className="site-footer" id="kontak" tabIndex={-1}>
+      <div className="shell footer-inner">
+        <div className="footer-brand">
+          <Link href="/" aria-label="Attention 9.0 — Beranda">
+            <Image className="footer-logo" src={strip} alt="Attention 9.0" sizes="180px" />
+          </Link>
+          <p>Acara tahunan {attention.organizer}</p>
+        </div>
+        <div className="footer-contact">
+          <h2>Kontak</h2>
+          <a className="text-link" href={instagram.url} translate="no">
+            {instagram.handle} <Icon name="external" />
+          </a>
+          <p>Kontak panitia: {official ?? "Informasi menyusul"}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+design-reference/
+work/
+Stitch-Attention-9-Referensi.zip

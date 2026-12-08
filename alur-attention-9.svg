@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Alur website Attention 9.0</title>
+  <desc id="desc">Website Attention di Vercel menjadi pintu utama. Pengunjung membaca informasi, mendaftar dan mengumpulkan karya lewat Google Form yang tersimpan di Drive tertutup, atau membeli tiket melalui Floevent sampai menerima QR dan dipindai pada hari acara.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f9f7ff}.ink{fill:#15203c}.muted{fill:#56617d}.white{fill:#fff}.line{fill:none;stroke:#9aa4bc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.pink{fill:#ec369a}.cyan{fill:#07c0e6}.green{fill:#5be550}.yellow{fill:#feb916}.purple{fill:#9253c1}.stroke-pink{stroke:#ec369a}.stroke-cyan{stroke:#07c0e6}.stroke-yellow{stroke:#feb916}
+      .label{font:700 22px Arial,sans-serif}.body{font:500 22px Arial,sans-serif}.small{font:500 18px Arial,sans-serif}.heading{font:800 48px Arial,sans-serif}.sub{font:500 24px Arial,sans-serif}
+    </style>
+    <marker id="arrow" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto"><path d="M1 1 L11 6.5 L1 12" fill="none" stroke="#9aa4bc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="12" flood-color="#172449" flood-opacity=".11"/></filter>
+  </defs>
+  <rect class="bg" width="1600" height="1000"/>
+  <circle cx="1432" cy="68" r="148" fill="#ec369a" opacity=".08"/><circle cx="80" cy="976" r="180" fill="#07c0e6" opacity=".09"/>
+  <text x="80" y="83" class="heading ink">Alur web ATTENTION 9.0</text>
+  <text x="80" y="124" class="sub muted">Satu pintu untuk informasi, lomba, dan tiket acara</text>
+
+  <rect x="466" y="178" width="668" height="142" rx="26" class="white" filter="url(#shadow)"/>
+  <rect x="466" y="178" width="16" height="142" rx="8" class="pink"/>
+  <text x="800" y="234" text-anchor="middle" class="label ink" font-size="30">WEBSITE ATTENTION</text>
+  <text x="800" y="269" text-anchor="middle" class="body muted">Landing page di Vercel · tanpa VPS</text>
+
+  <path d="M800 320 V366 M269 366 H1331 M269 366 V405 M800 366 V405 M1331 366 V405" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="410" width="378" height="456" rx="25" class="white" filter="url(#shadow)"/>
+  <rect x="80" y="410" width="378" height="12" rx="6" class="cyan"/>
+  <circle cx="125" cy="469" r="24" class="cyan"/><text x="125" y="477" text-anchor="middle" class="label white">1</text>
+  <text x="165" y="477" class="label ink">LIHAT INFORMASI</text>
+  <text x="112" y="540" class="body ink">Tentang acara</text>
+  <text x="112" y="594" class="body ink">Jadwal &amp; lokasi</text>
+  <text x="112" y="648" class="body ink">Cabang &amp; aturan lomba</text>
+  <text x="112" y="702" class="body ink">FAQ &amp; kontak panitia</text>
+  <rect x="112" y="774" width="314" height="62" rx="14" fill="#e6faff"/>
+  <text x="269" y="812" text-anchor="middle" class="small ink">Dibaca langsung di web</text>
+
+  <rect x="611" y="410" width="378" height="456" rx="25" class="white" filter="url(#shadow)"/>
+  <rect x="611" y="410" width="378" height="12" rx="6" class="purple"/>
+  <circle cx="656" cy="469" r="24" class="purple"/><text x="656" y="477" text-anchor="middle" class="label white">2</text>
+  <text x="696" y="477" class="label ink">IKUT LOMBA</text>
+  <rect x="641" y="515" width="318" height="66" rx="14" fill="#f3ecfa"/>
+  <text x="800" y="555" text-anchor="middle" class="body ink">Google Form: daftar</text>
+  <path d="M800 584 V612" class="line" marker-end="url(#arrow)"/>
+  <rect x="641" y="620" width="318" height="66" rx="14" fill="#f3ecfa"/>
+  <text x="800" y="660" text-anchor="middle" class="body ink">Google Form: kirim karya</text>
+  <path d="M800 690 V718" class="line" marker-end="url(#arrow)"/>
+  <rect x="641" y="727" width="318" height="73" rx="14" fill="#eafbe6"/>
+  <text x="800" y="757" text-anchor="middle" class="body ink">Google Drive</text>
+  <text x="800" y="785" text-anchor="middle" class="small muted">akses panitia &amp; juri saja</text>
+  <text x="800" y="838" text-anchor="middle" class="small muted">Data lomba dikelola panitia</text>
+
+  <rect x="1142" y="410" width="378" height="456" rx="25" class="white" filter="url(#shadow)"/>
+  <rect x="1142" y="410" width="378" height="12" rx="6" class="yellow"/>
+  <circle cx="1187" cy="469" r="24" class="yellow"/><text x="1187" y="477" text-anchor="middle" class="label ink">3</text>
+  <text x="1227" y="477" class="label ink">BELI TIKET</text>
+  <rect x="1172" y="515" width="318" height="66" rx="14" fill="#fff5d9"/>
+  <text x="1331" y="555" text-anchor="middle" class="body ink">Klik tombol Beli Tiket</text>
+  <path d="M1331 584 V612" class="line" marker-end="url(#arrow)"/>
+  <rect x="1172" y="620" width="318" height="66" rx="14" fill="#fff5d9"/>
+  <text x="1331" y="660" text-anchor="middle" class="body ink">Pindah ke Floevent</text>
+  <path d="M1331 690 V718" class="line" marker-end="url(#arrow)"/>
+  <rect x="1172" y="727" width="318" height="73" rx="14" fill="#fff5d9"/>
+  <text x="1331" y="757" text-anchor="middle" class="body ink">Bayar → e-tiket QR</text>
+  <text x="1331" y="785" text-anchor="middle" class="small muted">scan saat masuk acara</text>
+  <text x="1331" y="838" text-anchor="middle" class="small muted">Transaksi dikelola Floevent</text>
+
+  <rect x="356" y="913" width="888" height="52" rx="26" fill="#e8eaf5"/>
+  <text x="800" y="946" text-anchor="middle" class="small ink">Pendaftaran lomba dan pembelian tiket adalah dua alur terpisah.</text>
+</svg>

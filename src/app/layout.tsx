@@ -1,0 +1,40 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import type { ReactNode } from "react";
+import { SiteFooter } from "@/components/site-chrome";
+import "./globals.css";
+
+const display = localFont({
+  src: "../../node_modules/@fontsource/boogaloo/files/boogaloo-latin-400-normal.woff2",
+  variable: "--font-display",
+  weight: "400",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+const body = localFont({
+  src: "../../node_modules/@fontsource/capriola/files/capriola-latin-400-normal.woff2",
+  variable: "--font-body",
+  weight: "400",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+export const metadata: Metadata = {
+  title: { default: "Attention 9.0", template: "%s | Attention 9.0" },
+  description: "Mekarkeun Jiwa, Ngasah Karya. Informasi acara, tiket, dan pengumpulan karya Attention 9.0 oleh IKAMASI IPB.",
+};
+
+export const viewport: Viewport = { themeColor: "#0B1228" };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="id" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <a className="skip-link" href="#konten">Lewati ke konten</a>
+        {children}
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
