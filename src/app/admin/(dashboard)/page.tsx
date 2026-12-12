@@ -1,0 +1,13 @@
+import Link from "next/link";
+import { ExpireButton } from "@/components/admin/actions";
+import { getAdminStats, getDailySales, listAdminOrders } from "@/lib/db/admin";
+import { formatRupiah } from "@/lib/utils";
+import { paymentStatusMeta } from "@/lib/status";
+
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ tanggal?: string }> }) {
+  const params = await searchParams;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
+  const date = typeof params.tanggal === "string" && /^\d{4}-\d{2}-\d{2}$/.test(params.tanggal) ? params.tanggal : today;
+  const [stats, queue, sales] = await Promise.all([getAdminStats(), listAdminOrders({ orderNumber: "", waiting: true, sort: "terlama", page: 1 }), getDailySales(date)]);
+  return <div><h1>Dashboard panitia</h1><p>Periksa pembayaran sebelum memproses pesanan.</p>{stats ? <div className="admin-stats">{([["Menunggu verifikasi", stats.waitingVerification], ["Antrean lebih dari 48 jam", stats.waitingOver48h], ["Belum dibayar", stats.unpaidPending], ["Lewat batas bayar", stats.overdue]] as const).map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div> : <p role="alert" className="notice">Statistik pesanan tidak dapat dimuat. Muat ulang halaman.</p>}<ExpireButton /><section className="merch-panel"><h2>Rekap harian</h2><p>Pesanan dihitung berdasarkan waktu verifikasi pembayaran di zona WIB.</p><form method="get" className="merch-filters"><label>Tanggal (WIB)<input type="date" name="tanggal" defaultValue={date} required /></label><button className="merch-button">Tampilkan</button></form>{sales ? <dl className="admin-stats"><div><dt>Pesanan terkonfirmasi</dt><dd><strong>{sales.confirmed}</strong></dd></div><div><dt>Total nominal</dt><dd><strong>{formatRupiah(sales.total)}</strong></dd></div><div><dt>Menunggu verifikasi</dt><dd><strong>{sales.waiting}</strong></dd></div></dl> : <p role="alert">Rekap tidak dapat dimuat. Periksa tanggal atau muat ulang halaman.</p>}</section><section className="merch-panel"><h2>Antrean verifikasi</h2>{queue.failed ? <p role="alert">Daftar pesanan tidak dapat dimuat.</p> : queue.orders.length ? <ul className="admin-list">{queue.orders.map((order) => <li key={order.id}><Link href={`/admin/orders/${order.id}`}>{order.orderNumber}</Link><span>{order.customerName} · {formatRupiah(order.total)} · {paymentStatusMeta[order.paymentStatus].label}</span></li>)}</ul> : <p>Tidak ada pesanan menunggu verifikasi.</p>}<Link href="/admin/orders">Lihat semua pesanan</Link></section></div>;
+}

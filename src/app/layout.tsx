@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { CartProvider } from "@/components/cart/cart-provider";
 import { SiteFooter } from "@/components/site-chrome";
 import "./globals.css";
 
@@ -32,8 +33,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="id" className={`${display.variable} ${body.variable}`}>
       <body>
         <a className="skip-link" href="#konten">Lewati ke konten</a>
-        {children}
-        <SiteFooter />
+        <CartProvider>
+          {children}
+          <SiteFooter />
+        </CartProvider>
       </body>
     </html>
   );

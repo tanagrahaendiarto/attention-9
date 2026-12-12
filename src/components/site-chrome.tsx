@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import symbol from "@assets/04-logo-simbol.png";
 import strip from "@assets/08-tipografi-1.png";
+import { CartLink } from "@/components/cart/cart-link";
 import { attention } from "@/content/attention";
 import { TicketAction } from "./external-action";
 import { Icon } from "./icon";
-import { MobileNav } from "./mobile-nav";
+import { MobileNav, type NavItem } from "./mobile-nav";
 
 const sections = [
   { id: "tentang", label: "Tentang" },
@@ -17,10 +18,13 @@ const sections = [
 ];
 
 export function SiteHeader({ home = false }: { home?: boolean }) {
-  const items = sections.map(({ id, label }) => ({
-    href: home || id === "kontak" ? `#${id}` : `/#${id}`,
-    label,
-  }));
+  const items: NavItem[] = [
+    ...sections.map(({ id, label }) => ({
+      href: home || id === "kontak" ? `#${id}` : `/#${id}`,
+      label,
+    })),
+    { href: "/store", label: "Toko" },
+  ];
 
   return (
     <header className="site-header">
@@ -37,6 +41,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           ))}
         </nav>
         <div className="header-actions">
+          <CartLink />
           <TicketAction compact />
           <MobileNav items={items} />
         </div>
@@ -56,6 +61,10 @@ export function SiteFooter() {
             <Image className="footer-logo" src={strip} alt="Attention 9.0" sizes="180px" />
           </Link>
           <p>Acara tahunan {attention.organizer}</p>
+          <nav className="footer-links" aria-label="Halaman utama">
+            <Link href="/store">Toko Merch</Link>
+            <Link href="/kumpulkan-karya">Kumpulkan Karya</Link>
+          </nav>
         </div>
         <div className="footer-contact">
           <h2>Kontak</h2>

@@ -6,3 +6,6 @@ next-env.d.ts
 design-reference/
 work/
 Stitch-Attention-9-Referensi.zip
+
+*.log
+.vercel

@@ -7,11 +7,22 @@ import { Icon } from "@/components/icon";
 import { Portal } from "@/components/portal";
 import { SiteHeader } from "@/components/site-chrome";
 import { attention, confirmationPending } from "@/content/attention";
+import { getFeaturedProducts } from "@/lib/db/catalog";
+import { productImageUrl } from "@/lib/product-images";
+import { formatRupiah } from "@/lib/utils";
+import type { ProductWithCategory } from "@/types";
 
-export default function HomePage() {
+export default async function HomePage() {
   const { event, ticket } = attention;
   const date = [event.date, event.time].filter(Boolean).join(" · ");
   const eventDetails = [date, event.location].filter(Boolean).join(" · ");
+
+  let preview: ProductWithCategory[] = [];
+  try {
+    preview = (await getFeaturedProducts(4)).slice(0, 4);
+  } catch {
+    // Supabase belum dikonfigurasi / DB tidak siap: tampilkan empty state.
+  }
 
   return (
     <>
@@ -101,6 +112,38 @@ export default function HomePage() {
             </div>
             <TicketAction />
           </div>
+        </section>
+
+        <section className="shell section store-preview" aria-labelledby="store-preview-title">
+          <div className="store-preview-head">
+            <h2 id="store-preview-title">Merch Attention 9.0</h2>
+            <Link className="text-link" href="/store">Lihat toko <Icon name="arrow" /></Link>
+          </div>
+          {preview.length ? (
+            <div className="store-preview-grid">
+              {preview.map((product) => (
+                <Link className="store-preview-card" key={product.id} href={`/store/product/${product.slug}`}>
+                  <Image
+                    className="store-preview-thumb"
+                    src={productImageUrl(product.imageUrl)}
+                    alt=""
+                    width={200}
+                    height={200}
+                    sizes="(max-width: 599px) 45vw, 190px"
+                  />
+                  <span className="store-preview-meta">
+                    <small>{product.category.name}</small>
+                    <strong>{product.name}</strong>
+                    <em>{formatRupiah(product.price)}</em>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="store-preview-empty">
+              <Icon name="cart" /> Toko merch segera hadir. Pantau bagian ini untuk produk resmi Attention 9.0.
+            </p>
+          )}
         </section>
 
         <section className="shell section faq-section" id="faq" tabIndex={-1}>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import flame from "@assets/03-api-kuning.png";
-import { ExternalAction, externalUrl } from "@/components/external-action";
+import { ExternalAction } from "@/components/external-action";
 import { Icon } from "@/components/icon";
 import { SiteHeader } from "@/components/site-chrome";
 import { attention, confirmationPending } from "@/content/attention";
@@ -44,7 +44,9 @@ export default function SubmissionPage() {
           <h2 id="categories-title">Kategori Lomba</h2>
           <div className="category-grid">
             {attention.competitions.map((competition) => {
-              const guide = externalUrl(competition.guideUrl);
+              const guide = competition.guidePage
+                ? `/guidebook-karsa-fest-2026.pdf#page=${competition.guidePage}`
+                : null;
 
               return (
                 <article className="category-card" data-color={competition.color} key={competition.name}>
