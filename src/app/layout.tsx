@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { CartProvider } from "@/components/cart/cart-provider";
 import { SiteFooter } from "@/components/site-chrome";
+import { attention } from "@/content/attention";
 import "./globals.css";
 
 const display = localFont({
@@ -23,7 +24,7 @@ const body = localFont({
 
 export const metadata: Metadata = {
   title: { default: "Attention 9.0", template: "%s | Attention 9.0" },
-  description: "Mekarkeun Jiwa, Ngasah Karya. Informasi acara, tiket, dan pengumpulan karya Attention 9.0 oleh IKAMASI IPB.",
+  description: `${attention.tagline}. Informasi acara, tiket, dan pengumpulan karya Attention 9.0 oleh IKAMASI IPB.`,
 };
 
 export const viewport: Viewport = { themeColor: "#0B1228" };

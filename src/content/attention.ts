@@ -12,7 +12,7 @@ type Competition = {
   color: "pink" | "cyan" | "green" | "yellow" | "purple";
   deadline: PendingText;
   contact: PendingText;
-  guideUrl: string | null;
+  guidePage: number | null;
   formUrl: string | null;
 };
 
@@ -43,11 +43,14 @@ type AttentionContent = {
 
 export const confirmationPending = "Menunggu konfirmasi panitia";
 
+const submissionDeadline = "18 Desember 2026";
+const submissionFormUrl = "https://forms.gle/Hb7XKNmTve9KYnbr9";
+
 export const attention: AttentionContent = {
   name: "Attention 9.0",
   organizer: "IKAMASI IPB",
   theme: "Semai Karsa",
-  tagline: "Mekarkeun Jiwa, Ngasah Karya",
+  tagline: "Mekarkeun Jiwa Ngasah Karya",
   about:
     "Attention 9.0 adalah acara tahunan IKAMASI IPB yang mempertemukan budaya dan kreativitas. Lewat Semai Karsa, kami mengajakmu bertumbuh, berkarya, dan merayakan hasilnya bersama.",
   event: {
@@ -64,7 +67,7 @@ export const attention: AttentionContent = {
       {
         name: "Pengumpulan Karya",
         description: "Peserta terdaftar mengikuti juknis dan mengumpulkan karya sesuai kategori.",
-        schedule: null,
+        schedule: submissionDeadline,
         status: null,
       },
       {
@@ -90,10 +93,45 @@ export const attention: AttentionContent = {
     },
   },
   competitions: [
-    { name: "Esai", color: "pink", deadline: null, contact: null, guideUrl: null, formUrl: null },
-    { name: "Poster", color: "cyan", deadline: null, contact: null, guideUrl: null, formUrl: null },
-    { name: "Video Kreatif", color: "green", deadline: null, contact: null, guideUrl: null, formUrl: null },
-    { name: "Solo Vokal", color: "yellow", deadline: null, contact: null, guideUrl: null, formUrl: null },
-    { name: "Band", color: "purple", deadline: null, contact: null, guideUrl: null, formUrl: null },
+    {
+      name: "Esai",
+      color: "pink",
+      deadline: submissionDeadline,
+      contact: "Siti Humairoh (0858-6351-8482)",
+      guidePage: 11,
+      formUrl: submissionFormUrl,
+    },
+    {
+      name: "Poster",
+      color: "cyan",
+      deadline: submissionDeadline,
+      contact: "Ade Risma (0878-8371-7708)",
+      guidePage: 37,
+      formUrl: submissionFormUrl,
+    },
+    {
+      name: "Video Kreatif",
+      color: "green",
+      deadline: submissionDeadline,
+      contact: "Tiara Ramadani (0815-2351-051)",
+      guidePage: 42,
+      formUrl: submissionFormUrl,
+    },
+    {
+      name: "Solo Vokal",
+      color: "yellow",
+      deadline: submissionDeadline,
+      contact: "Virgi Hyundari (0838-9723-8809)",
+      guidePage: 21,
+      formUrl: submissionFormUrl,
+    },
+    {
+      name: "Band",
+      color: "purple",
+      deadline: submissionDeadline,
+      contact: "Fazri Havid Iskandar (0858-7101-0270)",
+      guidePage: 28,
+      formUrl: submissionFormUrl,
+    },
   ],
 };
