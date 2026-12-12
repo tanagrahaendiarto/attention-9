@@ -79,7 +79,7 @@ export const attention: AttentionContent = {
     ],
   },
   ticket: {
-    url: "https://floevent.id/agriculture-futsal-championship-1/attention-90/tickets",
+    url: "https://floevent.id/tanangodinkk/attention-90/tickets",
     price: null,
     quota: null,
     benefits: null,
