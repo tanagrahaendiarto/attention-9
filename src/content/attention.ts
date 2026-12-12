@@ -79,8 +79,7 @@ export const attention: AttentionContent = {
     ],
   },
   ticket: {
-    // Gunakan URL halaman tiket Attention 9.0 di Floevent.
-    url: null,
+    url: "https://floevent.id/agriculture-futsal-championship-1/attention-90/tickets",
     price: null,
     quota: null,
     benefits: null,

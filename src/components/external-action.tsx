@@ -34,7 +34,13 @@ export function ExternalAction({ url, label, unavailable, kind, compact, context
 
   if (href) {
     return (
-      <a className={className} href={href} aria-label={context ? accessibleLabel : undefined}>
+      <a
+        className={className}
+        href={href}
+        target={kind === "ticket" ? "_blank" : undefined}
+        rel={kind === "ticket" ? "noopener noreferrer" : undefined}
+        aria-label={context ? accessibleLabel : undefined}
+      >
         <Icon name={icon} />
         {label}
         {!compact && kind === "ticket" && <Icon name="external" />}
