@@ -23,7 +23,7 @@ const body = localFont({
 
 export const metadata: Metadata = {
   title: { default: "Attention 9.0", template: "%s | Attention 9.0" },
-  description: `${attention.tagline}. Informasi acara, tiket, dan pengumpulan karya Attention 9.0 oleh IKAMASI IPB.`,
+  description: `${attention.about} Acara berlangsung ${attention.event.date}.`,
 };
 
 export const viewport: Viewport = { themeColor: "#0B1228" };

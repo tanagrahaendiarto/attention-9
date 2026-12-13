@@ -94,6 +94,7 @@ export default function HomePage() {
               <h2>Rayakan Panggung Karya Attention 9.0</h2>
               <p>Pembelian tiket dilakukan melalui Floevent.</p>
               <dl className="ticket-facts">
+                <div><dt>Batas penjualan</dt><dd>{ticket.salesEnd}</dd></div>
                 <div><dt>Harga</dt><dd>{ticket.price ?? "Informasi menyusul"}</dd></div>
                 {ticket.quota && <div><dt>Kuota</dt><dd>{ticket.quota}</dd></div>}
                 {ticket.benefits && <div><dt>Benefit</dt><dd>{ticket.benefits}</dd></div>}
@@ -110,7 +111,7 @@ export default function HomePage() {
               <details>
                 <summary>Di mana saya bisa membeli tiket?<Icon name="chevron" /></summary>
                 <p>
-                  <a href="#tiket">Lihat bagian Tiket</a> untuk pembelian melalui Floevent.
+                  <a href="#tiket">Lihat bagian Tiket</a> untuk pembelian melalui Floevent hingga {ticket.salesEnd}.
                   {!externalUrl(ticket.url, true) && " Tautan tiket belum tersedia."}
                 </p>
               </details>
