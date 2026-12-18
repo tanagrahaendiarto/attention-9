@@ -42,6 +42,7 @@ async function newPage() {
   page.setDefaultTimeout(15000);
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") console.error("BROWSER CONSOLE:", message.text()); });
+  page.on("response", async (response) => { if (response.status() >= 400) console.error("HTTP ERROR", response.status(), response.request().method(), response.url(), (await response.text().catch(() => "")).slice(0, 500)); });
   return page;
 }
 async function login(page, address) {
