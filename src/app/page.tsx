@@ -1,3 +1,4 @@
+import Image from "next/image";
 import "./edition.css";
 import Link from "next/link";
 import flame from "@assets/03-api-kuning.png";
