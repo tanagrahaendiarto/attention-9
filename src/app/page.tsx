@@ -1,6 +1,5 @@
-import Image from "next/image";
+import "./edition.css";
 import Link from "next/link";
-import wordmark from "@assets/08-tipografi-1.png";
 import flame from "@assets/03-api-kuning.png";
 import { externalUrl, TicketAction } from "@/components/external-action";
 import { Icon } from "@/components/icon";
@@ -16,13 +15,12 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader home />
-      <main id="konten" tabIndex={-1}>
+      <main id="konten" className="edition-home" tabIndex={-1}>
         <section className="hero" aria-labelledby="tagline">
           <div className="shell hero-grid">
-            <Image className="hero-wordmark" src={wordmark} alt={attention.name} sizes="(max-width: 599px) 290px, (max-width: 959px) 44vw, 490px" loading="eager" />
             <Portal />
             <div className="hero-copy">
-              <p className="theme-label">{attention.theme} <span aria-hidden="true">·</span> {attention.organizer}</p>
+              <p className="theme-label">{attention.name} <span aria-hidden="true">/</span> {attention.theme}</p>
               <h1 id="tagline">{attention.tagline}</h1>
               <ul className="event-facts" aria-label="Informasi acara">
                 <li><Icon name="calendar" /><span>{date || "Tanggal menyusul"}</span></li>
@@ -75,11 +73,15 @@ export default function HomePage() {
             <div>
               <h2>Kompetisi Attention 9.0</h2>
               <p>Pendaftaran lomba sudah ditutup. Peserta terdaftar dapat melihat panduan dan formulir sesuai kategori.</p>
-              <ul className="category-tags" aria-label="Kategori lomba">
-                {attention.competitions.map(({ name, color }) => (
-                  <li className="category-tag" data-color={color} key={name}>{name}</li>
+              <div className="competition-cards">
+                {attention.competitions.map(({ name, color, guidePage }) => (
+                  <Link href="/kumpulkan-karya" className="competition-card" data-color={color} key={name}>
+                    <span>{guidePage ? `Juknis · Hal. ${guidePage}` : "Panduan lomba"}</span>
+                    <h3>{name}</h3>
+                    <span>Lihat panduan →</span>
+                  </Link>
                 ))}
-              </ul>
+              </div>
             </div>
             <Link className="action action--secondary" href="/kumpulkan-karya">
               Lihat panduan pengumpulan <Icon name="arrow" />
