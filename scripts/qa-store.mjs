@@ -69,7 +69,7 @@ try {
   await staff.getByText("Kategori tersimpan.", { exact: true }).waitFor();
   await staff.goto(`${base}/admin/produk/baru`);
   await staff.getByLabel("Nama produk").fill(productName);
-  await staff.getByLabel("Kategori", { exact: true }).selectOption({ label: "Integrasi" });
+  await staff.getByLabel("Kategori").selectOption({ label: "Integrasi" });
   await staff.getByLabel("Harga (Rp)").fill("50000");
   await staff.getByLabel("Stok", { exact: true }).fill("30");
   await staff.getByLabel("Deskripsi").fill("Fixture lokal; bukan produk atau harga resmi.");
