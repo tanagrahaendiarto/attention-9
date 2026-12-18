@@ -1,0 +1,114 @@
+/* Store and admin share controls, not the landing page's decorative scale. */
+.merch-section { padding-block: clamp(40px, 6vw, 88px); }
+.merch-section > h1, .merch-section > h2 { max-width: 17ch; }
+.merch-section > p { max-width: 67ch; color: var(--paper-muted); }
+.merch-hero { color: var(--white); border-bottom-color: #33446b; background: radial-gradient(ellipse at 77% 40%, #603d59, transparent 43%), var(--night); }
+.merch-hero p { color: #e0e5f3; }
+.merch-hero .merch-button { color: var(--ink); }
+.merch-section .merch-heading p, .merch-help p { color: var(--paper-muted); }
+.merch-section a:not(.merch-button):not(.action), .admin-main a:not(.merch-button):not(.action) { text-underline-offset: .2em; }
+.merch-button { border-radius: var(--radius-control); background: #006f88; color: #fff; font-weight: 600; }
+.merch-button:hover { background: #00566b; }
+.merch-button:disabled { opacity: .6; }
+.merch-filters {
+  gap: 14px; padding: 20px; border: 1px solid #d8d0c2;
+  border-radius: var(--radius-control); background: #fffefb;
+}
+.merch-filters label, .form-stack label, .admin-login-form label { color: var(--ink); }
+.merch-filters input, .merch-filters select, .admin-login-form input, .cart-items input,
+.form-stack input:not([type="radio"]):not([type="checkbox"]),
+.form-stack textarea, .form-stack select, .buy-box input, .admin-actions input {
+  border-color: #acaeae; background: #fff; color: var(--ink);
+  border-radius: var(--radius-control);
+}
+.merch-filters input:focus-visible, .merch-filters select:focus-visible,
+.form-stack input:focus-visible, .form-stack textarea:focus-visible,
+.form-stack select:focus-visible { border-color: #006f88; }
+.merch-grid { gap: clamp(12px, 2vw, 24px); }
+.merch-product { border-color: #ddd6ca; border-radius: 12px; background: #fff; color: var(--ink); }
+.merch-product-image { background: #f3ebda; }
+.merch-product-image img { transition: transform var(--motion-slow) ease-out; }
+.merch-product:hover .merch-product-image img { transform: scale(1.035); }
+.merch-product-copy { padding: clamp(14px, 1.8vw, 22px); }
+.merch-product-copy h2 { font-size: clamp(1.4rem, 2vw, 1.9rem); }
+.merch-product-copy p { color: var(--paper-muted); }
+.merch-empty, .merch-panel {
+  border-color: #d8d0c2; border-radius: var(--radius-control);
+  background: #fffefb; color: var(--ink);
+}
+.merch-empty a, .merch-help a, .admin-login a, .admin-list a, .admin-pagination a {
+  color: #005a70;
+}
+.merch-ticket { border: 1px solid #d3b974; border-radius: 12px; background: #ffe29a; }
+.merch-detail-image { background: #f2e9da; }
+.merch-price { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.buy-box { border-color: #d4cabc; }
+.cart-items li { border-color: #d4cabc; }
+.cart-items button, .merch-panel > button { color: #005a70; }
+.form-stack small { color: var(--paper-muted); }
+.form-stack fieldset { border-color: #d4cabc; }
+.notice { border-color: #aec9cb; background: #e6f4f3; color: var(--ink); }
+.order-progress [aria-current="step"] { color: #005a70; }
+
+/* The admin is a workspace: navigation stays available, data owns the canvas. */
+.admin-workspace { --focus-ring: #005a70; display: grid; grid-template-columns: 244px minmax(0, 1fr); min-height: 100vh; background: #f4f5f3; }
+.admin-header {
+  position: sticky; top: 0; align-self: start; display: flex; flex-direction: column;
+  align-items: stretch; gap: 0; width: auto; height: 100vh; padding: 30px 18px;
+  background: #14233d; color: #f7f6ec; overflow-y: auto;
+}
+.admin-header .admin-brand {
+  display: grid; padding: 0 12px 28px; border-bottom: 1px solid #ffffff30;
+  color: #fff; font: 2rem/1 var(--font-display); text-decoration: none;
+}
+.admin-brand small { margin-top: 8px; color: #cbd9eb; font: .85rem var(--font-body); }
+.admin-header nav { display: grid; align-content: start; gap: 5px; flex: 1; margin-top: 30px; }
+.admin-header nav a { min-height: 44px; display: flex; align-items: center; padding: 8px 12px; border-radius: 8px; color: #e3eafa; text-decoration: none; }
+.admin-header nav a:hover, .admin-header nav a:focus-visible { background: #294664; color: #fff; }
+.admin-user { padding: 18px 12px; border-top: 1px solid #ffffff30; overflow-wrap: anywhere; }
+.admin-header .merch-button { align-self: stretch; border: 1px solid #a6c3d0; background: transparent; color: #fff; }
+.admin-header .merch-button:hover { background: #294664; }
+.admin-main { width: min(calc(100% - 2 * clamp(20px, 4vw, 64px)), 1100px); margin-inline: auto; }
+.admin-main > div > h1 { font-size: clamp(2.5rem, 4vw, 4rem); }
+.admin-main > div > p { max-width: 67ch; color: var(--paper-muted); margin-block: 10px 20px; }
+.admin-login h1 { font-size: clamp(2.4rem, 4vw, 3.4rem); }
+.admin-stats { gap: 12px; }
+.admin-stats > div { min-height: 132px; padding: 22px; border: 1px solid #d5dfde; border-radius: 10px; background: #fff; }
+.admin-stats strong { font-size: 2.6rem; color: #005a70; }
+.admin-list { border: 1px solid #d5dfde; border-radius: 10px; overflow: hidden; background: #fff; }
+.admin-list > li { padding: 18px 22px; border-color: #e7e6df; }
+.admin-list > li:last-child { border-bottom: 0; }
+.admin-actions { gap: 12px; }
+.admin-pagination a { display: inline-flex; align-items: center; min-height: 44px; }
+.admin-workspace ~ .site-footer { display: none; }
+
+@media (max-width: 1099px) {
+  .admin-workspace { grid-template-columns: 1fr; }
+  .admin-header {
+    position: relative; height: auto; flex-direction: row; flex-wrap: wrap;
+    align-items: center; gap: 12px; padding: 14px var(--gutter);
+  }
+  .admin-header .admin-brand { padding: 0; border: 0; font-size: 1.6rem; }
+  .admin-brand small { font-size: .75rem; }
+  .admin-header nav { display: flex; flex: 1 1 100%; order: 2; flex-wrap: wrap; gap: 4px; margin: 0; }
+  .admin-header nav a { padding-inline: 10px; font-size: .9rem; }
+  .admin-user { margin-left: auto; padding: 0; border: 0; }
+  .admin-header .merch-button { align-self: auto; }
+}
+@media (max-width: 760px) {
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .merch-hero-inner { grid-template-columns: 1fr; }
+  .merch-stage { height: 200px; }
+  .merch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .merch-product-copy { padding: 12px; }
+  .admin-user { display: none; }
+  .admin-header nav { flex-wrap: nowrap; overflow-x: auto; }
+  .admin-header nav a { white-space: nowrap; }
+  .admin-stats { grid-template-columns: 1fr 1fr; }
+  .admin-stats > div { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .merch-product-image img { transition: none; }
+}

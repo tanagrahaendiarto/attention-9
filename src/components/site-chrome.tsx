@@ -4,6 +4,7 @@ import symbol from "@assets/04-logo-simbol.png";
 import strip from "@assets/08-tipografi-1.png";
 import { CartLink } from "@/components/cart/cart-link";
 import { attention } from "@/content/attention";
+import { getTicketUrl } from "@/lib/site";
 import { TicketAction } from "./external-action";
 import { Icon } from "./icon";
 import { MobileNav, type NavItem } from "./mobile-nav";
@@ -30,8 +31,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
     <header className="site-header">
       <div className="shell header-inner">
         <Link className="brand" href="/" aria-label="Attention 9.0 — Beranda">
-          <Image className="brand-symbol" src={symbol} alt="" sizes="46px" />
-          <Image className="brand-strip" src={strip} alt="" sizes="(max-width: 959px) 88px, 126px" />
+          <Image className="brand-symbol" src={symbol} alt="" sizes="(max-width: 959px) 40px, 56px" />
         </Link>
         <nav className="desktop-nav" aria-label="Navigasi utama">
           {items.map(({ href, label }) => (
@@ -60,10 +60,12 @@ export function SiteFooter() {
           <Link href="/" aria-label="Attention 9.0 — Beranda">
             <Image className="footer-logo" src={strip} alt="Attention 9.0" sizes="180px" />
           </Link>
-          <p>Acara tahunan {attention.organizer}</p>
+          <p>{attention.theme} · acara tahunan {attention.organizer}</p>
           <nav className="footer-links" aria-label="Halaman utama">
-            <Link href="/store">Toko Merch</Link>
+            <Link href="/">Beranda</Link>
+            <Link href="/store">Merchandise</Link>
             <Link href="/kumpulkan-karya">Kumpulkan Karya</Link>
+            <a href={getTicketUrl()} target="_blank" rel="noopener noreferrer">Beli Tiket</a>
           </nav>
         </div>
         <div className="footer-contact">

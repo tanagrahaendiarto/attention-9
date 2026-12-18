@@ -5,6 +5,8 @@ import { CartProvider } from "@/components/cart/cart-provider";
 import { SiteFooter } from "@/components/site-chrome";
 import { attention } from "@/content/attention";
 import "./globals.css";
+import "./redesign.css";
+import "./operations.css";
 
 const display = localFont({
   src: "../../node_modules/@fontsource/boogaloo/files/boogaloo-latin-400-normal.woff2",
@@ -24,7 +26,7 @@ const body = localFont({
 
 export const metadata: Metadata = {
   title: { default: "Attention 9.0", template: "%s | Attention 9.0" },
-  description: `${attention.tagline}. Informasi acara, tiket, dan pengumpulan karya Attention 9.0 oleh IKAMASI IPB.`,
+  description: `${attention.about} Acara berlangsung ${attention.event.date}.`,
 };
 
 export const viewport: Viewport = { themeColor: "#0B1228" };

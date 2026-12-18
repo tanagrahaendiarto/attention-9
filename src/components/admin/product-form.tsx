@@ -9,7 +9,8 @@ import type { Category } from "@/types";
 export function ProductForm({ product, categories }: { product?: AdminProductRow; categories: Category[] }) {
   const [state, action, pending] = useActionState(adminSaveProductAction, { status: "idle" } as ProductFormState);
   const createId = useRef(crypto.randomUUID());
-  return <form action={action} className="form-stack"><input type="hidden" name={product ? "id" : "create"} value={product?.id ?? createId.current} />
+  return <form action={action} className="form-stack"><input type="hidden" name="id" value={product?.id ?? createId.current} />
+    {!product && <input type="hidden" name="create" value="1" />}
     {state.message && <p role={state.status === "error" ? "alert" : "status"} className="notice">{state.message}</p>}
     <label>Nama produk<input name="name" required minLength={2} maxLength={120} defaultValue={product?.name} /></label>
     <label>Kategori<select name="categoryId" defaultValue={product?.categoryId ?? ""} required><option value="" disabled>Pilih kategori</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>

@@ -3,9 +3,12 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 .env*
+!.env.example
 design-reference/
 work/
 Stitch-Attention-9-Referensi.zip
 
 *.log
 .vercel
+.playwright-cli/
+qa-artifacts/

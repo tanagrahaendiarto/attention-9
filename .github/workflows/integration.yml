@@ -1,0 +1,44 @@
+name: Attention integration
+
+on:
+  push:
+    branches: [feat/attention-store-integration]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/check-integration.mjs
+      - run: npx playwright install --with-deps chromium
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.7.0
+      - name: Start disposable local Supabase
+        run: |
+          supabase init
+          supabase start
+      - name: Build, SQL regression and browser integration
+        run: node scripts/qa-isolated.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: attention-integration-screenshots
+          path: qa-artifacts/*.png
+          if-no-files-found: ignore
+      - name: Stop disposable local Supabase
+        if: always()
+        run: supabase stop --no-backup

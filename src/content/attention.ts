@@ -29,7 +29,8 @@ type AttentionContent = {
     stages: EventStage[];
   };
   ticket: {
-    url: string | null;
+    url: string;
+    salesEnd: PendingText;
     price: PendingText;
     quota: PendingText;
     benefits: PendingText;
@@ -52,9 +53,9 @@ export const attention: AttentionContent = {
   theme: "Semai Karsa",
   tagline: "Mekarkeun Jiwa Ngasah Karya",
   about:
-    "Attention 9.0 adalah acara tahunan IKAMASI IPB yang mempertemukan budaya dan kreativitas. Lewat Semai Karsa, kami mengajakmu bertumbuh, berkarya, dan merayakan hasilnya bersama.",
+    "ATTENTION 9.0 (Agriculture Tell n' Action) merupakan program kerja Kabinet IKAMASI di bawah naungan Departemen Pengembangan Sumber Daya Manusia berupa kegiatan Canvassing/Explore IPB. Kegiatan ini dirancang untuk memperkenalkan IPB University dan memberikan wawasan mengenai dunia perguruan tinggi kepada siswa/i SMA/SMK/MA di wilayah Kota dan Kabupaten Sukabumi.",
   event: {
-    date: null,
+    date: "16 Januari 2027",
     time: null,
     location: null,
     stages: [
@@ -73,14 +74,14 @@ export const attention: AttentionContent = {
       {
         name: "Malam Puncak Attention 9.0",
         description: "Panggung perayaan karya dan penutup rangkaian Attention.",
-        schedule: null,
+        schedule: "16 Januari 2027",
         status: null,
       },
     ],
   },
   ticket: {
-    // Gunakan URL halaman tiket Attention 9.0 di Floevent.
-    url: null,
+    url: "https://floevent.id/tanangodinkk/attention-90/tickets",
+    salesEnd: "16 Januari 2027",
     price: null,
     quota: null,
     benefits: null,

@@ -1,6 +1,6 @@
 # Arsitektur database Attention
 
-Status: migrasi `0001`–`0011` dan `0013`–`0022` telah diterapkan pada `Attention DB` (`xvfzngjxmdldbhqsfjdo`, Singapura). `0012` tidak diterapkan. Pemeriksaan metadata read-only dan akses anonim terbatas lulus; pengujian transaksi dan Storage API belum dilakukan.
+Status historis: migrasi `0001`–`0011` dan `0013`–`0022` tercatat telah diterapkan pada `Attention DB` (`xvfzngjxmdldbhqsfjdo`, Singapura). `0012` sengaja tidak ada. Repository juga memuat `0023_stock_integrity.sql`; penerapannya di production belum diverifikasi ulang. Integrasi tidak menjalankan migrasi production. Status pengujian saat ini ada di [integration-report.md](integration-report.md).
 
 ## Pemisahan dan alur akses
 
@@ -30,6 +30,7 @@ Status: migrasi `0001`–`0011` dan `0013`–`0022` telah diterapkan pada `Atten
 | 0020 | Pagination dan urutan antrean admin, menggantikan RPC sebelumnya. |
 | 0021 | Status kategori, RPC CRUD admin, pencegahan penghapusan kategori yang dipakai dan trigger kategori aktif. |
 | 0022 | Policy UPDATE admin untuk upsert gambar produk; diterapkan dan dicek secara read-only, tetapi belum diuji melalui Storage API. |
+| 0023 | UPDATE informasi produk mempertahankan stok; koreksi stok atomik dan CHECK stok nonnegatif. |
 
 ## Temuan audit yang harus ditutup sebelum penggunaan produksi
 
@@ -38,7 +39,7 @@ Status: migrasi `0001`–`0011` dan `0013`–`0022` telah diterapkan pada `Atten
 3. **Cron:** `0018` memeriksa ketersediaan extension, tetapi pemasangan extension atau penjadwalan masih dapat gagal karena hak atau konfigurasi. Job expiry berjalan tiap menit dan mengubah pesanan/stok; job kedua memangkas riwayat job Attention. Konfirmasi izin, pemilik job, zona waktu dan hasil eksekusi di proyek uji. Jika cron tidak tersedia, expiry manual memproses maksimal 100 order per panggilan.
 4. **Gambar yatim:** upload dan penyimpanan produk tidak atomik. Cleanup otomatis ditunda karena dapat berlomba dengan penyimpanan lain. Recovery manual di `qa-report.md`; evaluasi sebelum deployment.
 5. **Fixture:** SQL regresi melakukan penulisan dan rollback, termasuk ratusan pesanan sintetis dan pengujian expiry. Hanya jalankan di proyek **testing sekali pakai yang kosong**, bukan produksi atau proyek bersama. Bootstrap `local-storage-bootstrap.sql` khusus lokal dan tidak dijalankan pada hosted.
-6. **Konfigurasi:** `.env.example` diabaikan aturan existing `.gitignore`; file belum otomatis masuk Git. Jangan mengubah aturan pengguna atau memaksa staging tanpa persetujuan.
-7. **Rate limit:** kode saat ini memakai `SUPABASE_SERVICE_ROLE_KEY` sebagai kunci HMAC, bukan `CHECKOUT_RATE_LIMIT_SECRET`. Header IP hanya aman jika ingress menimpa header tersebut. Bila tidak ada IP valid, pengguna berbagi satu bucket rate limit.
+6. **Konfigurasi:** `.env.example` kini dilacak sebagai template tanpa kredensial; `.env*` lainnya tetap diabaikan. Template menetapkan `ATTENTION_ORDERS_ENABLED=false`; nilai dashboard deployment harus diverifikasi terpisah.
+7. **Rate limit:** checkout mewajibkan `CHECKOUT_HMAC_SECRET` terpisah, tanpa fallback ke service-role key. Header IP hanya aman jika ingress menimpa header tersebut. Bila tidak ada IP valid, pengguna berbagi satu bucket rate limit.
 
 Pemeriksaan metadata tidak menggantikan pengujian konkuren, Auth admin dan Storage API yang tetap wajib.

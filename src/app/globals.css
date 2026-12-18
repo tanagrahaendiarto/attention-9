@@ -195,10 +195,11 @@ button, summary, a { touch-action: manipulation; }
   gap: 2px;
   min-height: 44px;
   flex: none;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.brand-symbol { width: 46px; }
-.brand-strip { width: 126px; }
+.brand-symbol { width: 56px; }
 
 .desktop-nav, .header-actions {
   display: flex;
@@ -424,7 +425,7 @@ a.action--ticket:hover { background: #ffce53; }
 .about-section { margin-top: clamp(18px, 3vw, 44px); }
 
 .story-paper {
-  --focus-ring: #005f76;
+  --focus-ring: #69dff2;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -432,26 +433,27 @@ a.action--ticket:hover { background: #ffce53; }
   align-items: center;
   gap: 16px;
   padding: clamp(24px, 4.6vw, 55px);
-  border: 1px solid #e5c991;
+  border: 1px solid var(--line);
   border-radius: 22px 32px 28px 16px;
   background:
-    radial-gradient(ellipse at 91% 70%, #ffdf9a6e 0%, transparent 41%),
-    linear-gradient(150deg, #fff7e2, var(--paper) 67%, #f9ebcb);
-  box-shadow: 0 6px #c0aa7b, 0 9px #37344e;
-  color: var(--ink);
+    radial-gradient(ellipse at 91% 70%, #ffdf9a40 0%, transparent 41%),
+    radial-gradient(ellipse at 0% 0%, #243056, transparent 55%),
+    var(--night);
+  box-shadow: 0 6px #0a1022, 0 9px #37344e;
+  color: var(--white);
 }
 
 .paper-label {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 14px;
-  background: #f8cfe3;
-  color: #601638;
+  background: #1e2d5c;
+  color: #ffd483;
   font-size: .88rem;
 }
 
 .story-paper h2 { margin-block: 10px 12px; }
-.story-paper p:not(.paper-label) { max-width: 62ch; color: var(--paper-muted); }
+.story-paper p:not(.paper-label) { max-width: 62ch; color: var(--muted); }
 
 .paper-art {
   position: relative;
@@ -459,7 +461,7 @@ a.action--ticket:hover { background: #ffce53; }
   display: grid;
   place-items: center;
   min-height: 150px;
-  background: radial-gradient(ellipse, #ffc85c8c, transparent 66%);
+  background: radial-gradient(ellipse, #5c3d1f4d, transparent 66%);
 }
 
 .paper-art::before {
@@ -467,7 +469,7 @@ a.action--ticket:hover { background: #ffce53; }
   position: absolute;
   width: 91%;
   height: 53%;
-  border: 1px solid #c1884877;
+  border: 1px solid #ffb8441f;
   border-radius: 50%;
   transform: rotate(-16deg);
 }
@@ -748,9 +750,9 @@ a.action--submission:hover { background: #b7edf5; }
   :root { --header: 62px; }
   .desktop-nav { display: none; }
   .mobile-nav { display: block; }
-  .brand-symbol { width: 36px; }
-  .brand-strip { width: 96px; }
+  .brand-symbol { width: 40px; }
   .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-header .shell { width: 100%; padding-inline: 12px; }
 }
 
 @media (max-width: 759px) {
@@ -802,7 +804,7 @@ a.action--submission:hover { background: #b7edf5; }
 }
 
 @media (max-width: 350px) {
-  .brand-strip { width: 77px; }
+  .brand-strip { width: 120px; }
 }
 
 .fly-layer {

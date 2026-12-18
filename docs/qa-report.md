@@ -1,6 +1,6 @@
 # Laporan QA — Attention 9.0
 
-Status: Semua blocker produksi telah diatasi. Pengujian lengkap lulus di lingkungan terisolasi.
+Catatan historis branch merchandise. Klaim pengujian di bawah bukan hasil pengujian branch integrasi. Status terkini, keterbatasan, dan blocker ada di [integration-report.md](integration-report.md). Transaksi production belum boleh diaktifkan.
 
 ## Ringkasan perubahan
 

@@ -1,3 +1,5 @@
+import { attention } from "@/content/attention";
+
 /*
   Konfigurasi konten toko Attention 9.0. Semua teks yang mungkin diganti
   panitia hidup di sini supaya tidak tersebar di komponen.
@@ -11,7 +13,7 @@ export const siteConfig = {
   event: {
     title: "Attention 9.0 — Semai Karsa",
     period: "Tahunan IKAMASI IPB",
-    location: "Kampus IPB",
+    location: attention.event.location,
     description:
       "Seluruh hasil penjualan merchandise digunakan untuk operasional dan program kreatif Attention 9.0.",
     fundraisingTarget: null,
@@ -70,8 +72,7 @@ export function getAdminWhatsApp() {
   return fromEnv && fromEnv.length >= 9 ? fromEnv : null;
 }
 
-/** URL tiket resmi (Floevent). Kosong = halaman tiket belum tayang. */
+/** URL tiket resmi dipakai bersama beranda, toko, dan footer. */
 export function getTicketUrl() {
-  const url = process.env.NEXT_PUBLIC_TICKET_URL?.trim();
-  return url ? url : null;
+  return attention.ticket.url;
 }

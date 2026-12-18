@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import flame from "@assets/03-api-kuning.png";
+import mascot from "@assets/02-maskot-pose-hi.png";
 import { ExternalAction } from "@/components/external-action";
 import { Icon } from "@/components/icon";
 import { SiteHeader } from "@/components/site-chrome";
@@ -20,7 +21,7 @@ export default function SubmissionPage() {
       <SiteHeader />
       <main id="konten" tabIndex={-1}>
         <section className="submission-intro" aria-labelledby="submission-title">
-          <div className="shell">
+          <div className="shell submission-shell">
             <Link className="text-link return-link" href="/">
               <Icon name="back" /> Kembali ke Beranda
             </Link>
@@ -30,7 +31,7 @@ export default function SubmissionPage() {
                 <h1 id="submission-title">Kumpulkan Karya Attention 9.0</h1>
                 <p>Halaman ini khusus peserta yang sudah terdaftar. Ikuti langkah berikut sebelum mengirim karya.</p>
               </div>
-              <Image className="submission-flame" src={flame} alt="" sizes="(max-width: 599px) 51px, 105px" />
+              <div className="submission-portrait" aria-hidden="true"><Image className="submission-mascot" src={mascot} alt="" sizes="(max-width: 599px) 100px, 210px" /><Image className="submission-flame" src={flame} alt="" sizes="(max-width: 599px) 46px, 80px" /></div>
             </div>
             <ol className="steps" aria-label="Langkah pengumpulan">
               {steps.map((step, index) => (
@@ -43,13 +44,14 @@ export default function SubmissionPage() {
         <section className="shell section categories-section" aria-labelledby="categories-title">
           <h2 id="categories-title">Kategori Lomba</h2>
           <div className="category-grid">
-            {attention.competitions.map((competition) => {
+            {attention.competitions.map((competition, index) => {
               const guide = competition.guidePage
                 ? `/guidebook-karsa-fest-2026.pdf#page=${competition.guidePage}`
                 : null;
 
               return (
                 <article className="category-card" data-color={competition.color} key={competition.name}>
+                  <span className="category-number" aria-hidden="true">0{index + 1} / 05</span>
                   <h3>{competition.name}</h3>
                   <dl>
                     <div><dt>Tenggat</dt><dd>{competition.deadline ?? confirmationPending}</dd></div>

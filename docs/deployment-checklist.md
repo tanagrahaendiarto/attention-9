@@ -1,6 +1,8 @@
 # Deployment Checklist — Attention 9.0
 
-Branch: `feat/attention-merch-store` (belum di-merge ke `main`)
+Branch integrasi: `feat/attention-store-integration`. Checklist lama di bawah adalah riwayat merchandise, bukan bukti kelulusan integrasi. Lihat [integration-report.md](integration-report.md).
+
+Gerbang integrasi: Preview boleh dibuat untuk review; jangan merge ke `main`, deploy production, menerapkan migration production, atau mengaktifkan transaksi production. Pastikan `ATTENTION_ORDERS_ENABLED=false` pada Preview dan Production melalui dashboard Vercel. Pengujian transaksi hanya pada Supabase lokal sekali pakai.
 
 ## Pre-deployment
 
@@ -85,13 +87,9 @@ Nama panitia harus 2–80 karakter.
 10. Test: verifikasi pembayaran oleh admin
 11. Test: tracking pesanan (order_number + access_token)
 
-## Aktivasi Orders
+## Aktivasi Orders — di luar integrasi ini
 
-Setelah semua verifikasi lulus:
-1. Set `ATTENTION_ORDERS_ENABLED=true` di Vercel
-2. Re-deploy Preview
-3. Verifikasi checkout berfungsi
-4. Setelah Preview OK: merge ke `main` → production deploy
+Kelulusan pengujian atau persetujuan Preview tidak mengizinkan aktivasi transaksi. Pertahankan `ATTENTION_ORDERS_ENABLED=false`. Aktivasi, migration production, merge, dan deployment production memerlukan instruksi pemilik selanjutnya.
 
 ## Post-deployment
 

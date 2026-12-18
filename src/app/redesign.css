@@ -1,0 +1,380 @@
+/* Redesign layer; existing operational selectors remain the fallback. */
+:root {
+  color-scheme: light;
+  --navy: #0b1228; --night: #111a38; --panel: #162247;
+  --paper: #fffbf2; --ink: #141b31; --white: #f8f4ea;
+  --muted: #c8d2e8; --paper-muted: #3f465e; --line: #c8c1b5;
+  --pink: #ec369a; --cyan: #07c0e6; --green: #5be550;
+  --yellow: #feb916; --purple: #9253c1;
+  --shell: 1240px; --gutter: clamp(20px, 4.2vw, 60px);
+  --chapter: clamp(66px, 9vw, 132px); --header: 76px;
+  --space-1: .5rem; --space-2: 1rem; --space-3: 1.5rem;
+  --space-4: 2rem; --space-5: 3rem;
+  --radius-control: 12px; --radius-panel: 24px;
+  --shadow-paper: 0 20px 44px #141b311a;
+  --motion-fast: 160ms; --motion-slow: 600ms;
+  --focus-ring: #007996; --layer-header: 20; --layer-toast: 60;
+}
+body { background: var(--paper); color: var(--ink); }
+::selection { background: var(--pink); color: white; }
+h1 { font-size: clamp(2.75rem, 6vw, 6rem); }
+h2 { font-size: clamp(2.3rem, 4.5vw, 4.8rem); }
+h3 { font-size: clamp(1.6rem, 2.8vw, 2.35rem); }
+button, a, summary { -webkit-tap-highlight-color: #feb91644; }
+a:active, button:active { opacity: .8; }
+input, textarea, select { accent-color: var(--pink); }
+.section { margin-block: 0; }
+.shell { width: min(calc(100% - 2 * var(--gutter)), var(--shell)); }
+.skip-link { z-index: 100; }
+.home-page { --focus-ring: var(--cyan); color-scheme: dark; background: var(--navy); color: var(--white); }
+/* Shallow overlapping arches soften the navy chapter seams without moving content. */
+.home-page > :is(.journey-section, .competition-section, .ticket-section, .store-preview, .faq-section) {
+  --seam: clamp(16px, 2vw, 28px);
+  position: relative; isolation: isolate; margin-top: calc(-1 * var(--seam));
+  padding-top: calc(var(--chapter) + var(--seam));
+  border-radius: 50% 50% 0 0 / var(--seam) var(--seam) 0 0;
+}
+.home-page > .ticket-section { padding-top: calc(clamp(76px, 10vw, 130px) + var(--seam)); }
+/* Cropped from the cultural floral pattern in the official 06-logo-latar.png artwork. */
+.home-page > :is(.journey-section, .store-preview, .faq-section)::before {
+  content: ""; position: absolute; z-index: -1; right: 0; bottom: 0;
+  width: min(45vw, 460px); height: min(55%, 360px);
+  background: url("/attention-motif.png") center / cover no-repeat;
+  mask-image: radial-gradient(ellipse at 65% 60%, #000 18%, transparent 78%);
+  opacity: .2; pointer-events: none;
+}
+.home-page > .journey-section::before { top: 0; bottom: auto; transform: scaleX(-1); }
+
+/* Site chrome */
+.site-header { z-index: var(--layer-header); background: #0b1228f7; border-bottom: 1px solid #ffffff30; color: var(--white); }
+.header-inner { min-height: var(--header); }
+.brand { gap: 4px; }.brand-symbol { width: 56px; }.brand-strip { width: 190px; }
+.desktop-nav { gap: clamp(10px, 1.2vw, 20px); }
+.desktop-nav a { font-size: .82rem; position: relative; }
+.desktop-nav a::after {
+  content: ""; position: absolute; bottom: 4px; left: 0; right: 0;
+  height: 2px; background: var(--yellow); transform: scaleX(0);
+  transform-origin: left; transition: transform var(--motion-fast) ease-out;
+}
+.desktop-nav a:hover::after, .desktop-nav a:focus-visible::after { transform: scaleX(1); }
+.header-actions { gap: 10px; }
+.header-actions .action--ticket { border-radius: 999px; box-shadow: 0 4px 0 #bd7f13; font-size: .85rem; white-space: nowrap; }
+.menu-toggle { background: #ffffff10; border-color: #ffffff55; }
+.mobile-nav-panel { top: calc(100% + 12px); border: 1px solid #ffffff44; border-radius: 18px; box-shadow: 0 22px 45px #060b1caa; }
+.mobile-nav-panel a { font-size: 1.05rem; }.mobile-nav-panel a:active { background: #ffffff14; }
+.cart-link { border: 1px solid #ffffff66; border-radius: 999px; }
+.cart-link-count { background: var(--pink); color: #fff; }
+.action--ticket { border-radius: 999px; box-shadow: 0 5px 0 #a76a10; }
+.action--outline { border-color: #f8f4eab8; background: #151f3a; color: var(--white); }
+.action--outline:hover { background: #28385b; }
+.action--secondary { border-color: var(--cyan); background: #102d44; color: #e0faff; }
+.text-link { color: #007591; }.text-link:hover { color: var(--ink); }
+
+/* Storybook portal becomes an interactive festival poster. */
+.hero { color: var(--white); background: radial-gradient(ellipse at 82% 32%, #684158 0, transparent 43%), radial-gradient(ellipse at 8% 7%, #2e275b, transparent 55%), var(--navy); }
+.hero::before { opacity: .46; }
+.hero-grid { min-height: min(760px, calc(100svh - var(--header))); padding-block: 72px 66px; align-items: center; }
+.hero-wordmark { width: min(100%, 540px); margin-block: -18px -22px; }
+.hero-copy h1 { max-width: 14ch; font-size: clamp(3.5rem, 5.5vw, 5.4rem); line-height: .98; margin-block: 12px 24px; }
+.theme-label { color: #ffe2ad; font-size: 1rem; }
+.event-facts { font-size: .98rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; }
+.hero-actions .action { min-width: 184px; }.hero-actions .participant { flex-basis: 100%; color: #e4e6ed; }
+.hero-actions .text-link { color: #91edff; }
+.hero-art { width: min(100%, 590px); transform: rotate(3deg); }.hero-mascot { height: 99%; }
+.hero-endnote {
+  position: absolute; bottom: 16px; right: var(--gutter); margin: 0;
+  font-family: var(--font-display); font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+  letter-spacing: .04em; color: #fff8ddc4; transform: rotate(-4deg);
+}
+
+/* A single story sheet, framed by the original navy canvas. */
+.about-section { margin: 0; padding-block: clamp(76px, 9vw, 120px); background: var(--navy); }
+.story-paper {
+  --focus-ring: var(--cyan);
+  max-width: 1120px; min-height: 0; grid-template-columns: minmax(0, 1.25fr) minmax(190px, .75fr);
+  gap: clamp(24px, 5vw, 70px); padding: clamp(28px, 4vw, 58px);
+  border: 1px solid #394463; border-radius: 16px 28px 22px 12px;
+  background: radial-gradient(ellipse at 86% 60%, var(--panel) 0, transparent 65%), var(--night);
+  color: var(--white);
+  box-shadow: 0 18px 42px #03081565; overflow: hidden;
+}
+.story-art { position: relative; display: grid; place-items: end center; min-height: 255px; }
+.story-art-frame {
+  display: grid; place-items: end center; width: min(90%, 240px); height: 265px;
+  border-radius: 48% 48% 8px 8px; border: 3px solid var(--ink);
+  background: radial-gradient(circle at 50% 35%, #ffd28a, #e6a856 72%);
+}
+.story-art-frame img { width: auto; height: 108%; max-width: 96%; object-fit: contain; object-position: bottom; }
+.story-art-caption { position: absolute; left: 2%; bottom: 4%; padding: 6px 16px; color: var(--ink); background: var(--yellow); transform: rotate(-7deg); font: 1.35rem var(--font-display); }
+.story-copy { order: -1; align-self: center; }
+.story-rule { display: block; width: 70px; height: 8px; background: var(--pink); margin-bottom: 28px; transform: rotate(-4deg); }
+.story-copy h2 { max-width: 10ch; }
+.story-paper .story-copy p:not(.story-signature) { max-width: 58ch; margin-top: 22px; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+.story-paper .story-copy .story-signature { margin-top: 36px; font-family: var(--font-display); font-size: 1.5rem; color: var(--white); }
+
+/* Creative Journey: three distinct chapters follow one continuous hand-drawn route. */
+.journey-section { padding-block: var(--chapter); background: var(--night); }
+.journey-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
+.journey-heading h2 { font-size: clamp(2.8rem, 5vw, 5rem); }
+.journey-heading p { max-width: 30ch; color: var(--muted); font-size: 1.05rem; }
+.journey-track { position: relative; }
+.journey-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.journey-line path { fill: none; stroke: #68799a; stroke-width: 2; stroke-linecap: round; opacity: .65; }
+.journey-line .journey-line-draw { stroke: var(--yellow); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .9; }
+.journey-line--mobile { display: none; }
+.journey-list {
+  position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(215px, auto) minmax(240px, auto) minmax(285px, auto);
+  gap: 22px 0; list-style: none; margin: 0; padding: 0;
+}
+.journey-stage {
+  --stage-color: var(--pink);
+  display: grid; grid-template-columns: clamp(100px, 13vw, 165px) minmax(0, 1fr);
+  align-items: center; gap: clamp(18px, 2vw, 30px);
+  grid-column: 1 / 7; grid-row: 1; min-width: 0;
+}
+.journey-stage:nth-child(2) { --stage-color: var(--cyan); grid-column: 7 / 13; grid-row: 2; margin-left: 18px; }
+.journey-stage--finale {
+  --stage-color: var(--yellow);
+  grid-column: 1 / 13; grid-row: 3;
+  grid-template-columns: clamp(125px, 16vw, 190px) minmax(0, 1fr) 210px;
+}
+.journey-number { color: var(--stage-color); font: clamp(5.5rem, 9vw, 8.4rem)/.85 var(--font-display); }
+.journey-content {
+  position: relative; padding: 24px 26px; border-radius: 18px;
+  background: #0f172b; border: 1px solid #ffffff14;
+  box-shadow: 0 2px 0 #00000040, 0 18px 40px #0a10201f;
+  transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+}
+.journey-content:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 0 #00000040, 0 24px 48px #0a102233;
+}
+.journey-content::before {
+  content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 3px;
+  background: var(--stage-color); border-radius: 2px; opacity: .85;
+}
+.journey-content h3 {
+  max-width: 18ch; font-size: clamp(2.2rem, 3.4vw, 3.4rem); text-wrap: balance;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.journey-content h3 .icon { width: 1.1em; height: 1.1em; stroke-width: 2; color: var(--stage-color); }
+.journey-content h3::after {
+  content: ""; display: block; width: 68px; height: 3px; margin-top: 14px;
+  background: var(--stage-color); transform: rotate(-3deg);
+}
+.journey-content p { max-width: 48ch; margin-top: 14px; color: var(--muted); }
+.journey-stage:nth-child(2) .journey-content { padding-block: 22px; border-block: 1px solid #07c0e65c; }
+.journey-stage:nth-child(2) .journey-content::before { background: var(--cyan); }
+.journey-stage:nth-child(2) .journey-content h3 .icon { color: var(--cyan); }
+.journey-stage .stage-status { color: var(--white); }
+.journey-content .stage-schedule {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+  padding: 10px 16px; border: 1px solid var(--cyan); border-radius: 4px;
+  background: var(--navy); color: var(--white);
+}
+.journey-stage--finale .journey-content { border-color: #feb91640; }
+.journey-stage--finale .journey-content::before { background: var(--yellow); }
+.journey-stage--finale .journey-content h3 .icon { color: var(--yellow); }
+.journey-stage--finale .journey-content h3 { max-width: 16ch; font-size: clamp(2.8rem, 4.3vw, 4.7rem); }
+.journey-finale-art {
+  display: grid; align-items: end; width: 100%; height: 230px; align-self: end;
+  border: 1px solid #feb91685; border-radius: 48% 48% 4px 4px;
+  background: var(--panel);
+}
+.journey-finale-art img { width: 100%; height: 112%; object-fit: contain; object-position: bottom; }
+
+/* Five disciplines form a single exhibition wall. */
+.competition-section { margin: 0; padding-block: var(--chapter); background: #0b1228; color: var(--white); }
+.competition-inner { display: block; padding-block: 0; }
+.competition-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 48px; }
+.competition-heading h2 { max-width: 12ch; }
+.competition-heading p { max-width: 43ch; margin: 0; }
+.competition-heading .closed-label { border: 1px solid #f9c1d7; background: #5c2a46; color: #fff0f5; }
+.competition-showcase { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 46px 0 28px; padding: 0; }
+.competition-tile {
+  position: relative; isolation: isolate; overflow: hidden; min-height: 285px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 18px; background: var(--category); color: #101522; transform: rotate(var(--tilt, 0deg));
+}
+.competition-tile:nth-child(1) { --tilt: -2deg; }.competition-tile:nth-child(2) { --tilt: 1.5deg; }
+.competition-tile:nth-child(3) { --tilt: -1deg; }.competition-tile:nth-child(4) { --tilt: 2deg; }
+.competition-tile:nth-child(5) { --tilt: -1.5deg; background: #c8a1ed; }
+.competition-tile::before { content: ""; position: absolute; z-index: -1; width: 80%; aspect-ratio: 1; inset: 20% auto auto 10%; border: 2px solid #141b3166; border-radius: 50%; transform: rotate(30deg) scaleX(.7); }
+.competition-index { font-size: .78rem; }
+.competition-glyph { position: absolute; inset: 20% 0 auto; text-align: center; font: 11rem/.9 var(--font-display); opacity: .19; transform: rotate(-14deg); }
+.competition-tile strong { font: clamp(1.65rem, 2.5vw, 2.65rem)/.95 var(--font-display); text-wrap: balance; }
+.competition-inner > .action { margin-top: 12px; }
+
+/* Yellow admission ticket is the single large light focal point. */
+.ticket-section { padding-block: clamp(76px, 10vw, 130px); background: var(--night); }
+.ticket-panel {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 29%);
+  align-items: stretch; max-width: 1050px; gap: 0; padding: 0;
+  border: 2px solid #ffdd74; border-radius: 4px;
+  background: var(--yellow); box-shadow: 0 22px 48px #03081599; color: var(--ink);
+}
+.ticket-panel::after {
+  content: ""; position: absolute; z-index: 1; inset: 9px;
+  border: 1px solid #141b3140; border-radius: 2px; pointer-events: none;
+}
+.ticket-body {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: center; padding: clamp(30px, 4vw, 58px);
+  background: repeating-linear-gradient(0deg, #141b3105 0 1px, transparent 1px 5px), var(--yellow);
+}
+.ticket-body::before {
+  content: ""; position: absolute; top: 25px; right: 24px; width: 68px; aspect-ratio: 1;
+  background: url("../../stitch-reference/04-logo-simbol.png") center / contain no-repeat;
+  opacity: .16; pointer-events: none;
+}
+.ticket-body > * { position: relative; }
+.ticket-label { color: var(--ink); font-size: .95rem; }
+.ticket-panel h2 { max-width: 15ch; font-size: clamp(2.6rem, 4vw, 4.2rem); }
+.ticket-panel h2 + p { color: var(--ink); max-width: 50ch; }
+.ticket-panel .action--ticket { margin-top: 28px; min-width: 176px; color: #fff; background: var(--ink); border-color: var(--ink); box-shadow: 0 5px 13px #151b3340; }
+.ticket-panel .action--ticket:hover { background: #344267; }
+.ticket-stub {
+  position: relative; display: grid; place-content: center; justify-items: center;
+  text-align: center; padding: 30px 18px; border-left: 2px dashed #141b31a8;
+  background: repeating-linear-gradient(135deg, #141b3105 0 1px, transparent 1px 8px), #ffdf75;
+}
+.ticket-stub::before, .ticket-stub::after { content: ""; position: absolute; left: -17px; width: 32px; height: 32px; border: 2px solid #ffdd74; border-radius: 50%; background: var(--night); }
+.ticket-stub::before { top: -17px; }.ticket-stub::after { bottom: -17px; }
+.ticket-stub img { width: clamp(110px, 13vw, 155px); margin-inline: auto; filter: drop-shadow(0 12px 16px #ac651155); }
+.ticket-stub span { margin-top: 8px; padding-top: 9px; border-top: 1px solid #141b3159; font: clamp(1.65rem, 3vw, 3rem) var(--font-display); }
+.ticket-stub small { font-size: .72rem; }
+.ticket-facts dt, .ticket-facts dd { color: var(--ink); }
+
+/* Merchandise preview only displays real catalogue products. */
+.store-preview { padding-block: var(--chapter); background: var(--navy); }
+.store-preview-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 70px); align-items: center; }
+.store-preview-head { display: block; }.store-preview-head h2 { max-width: 12ch; }
+.store-preview-head p { max-width: 32ch; margin-top: 18px; color: var(--muted); }
+.store-preview-head .action { margin-top: 26px; }
+.store-preview-grid { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.store-preview-card { background: var(--panel); color: var(--white); border: 1px solid #475777; border-radius: 6px; }
+.store-preview-meta small { color: var(--muted); }.store-preview-meta em { color: #9eeffc; }
+.store-preview-empty { display: flex; align-items: center; justify-self: end; margin: 0; padding: 24px 28px; width: 100%; max-width: 450px; background: var(--panel); border: 1px solid #55647e; border-radius: 8px; color: var(--white); }
+.store-preview-empty img { width: 76px; }.store-preview-empty p { max-width: 28ch; color: var(--muted); }
+
+.faq-section { padding-block: var(--chapter); background: var(--night); }
+.faq-layout { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 36px; }
+.faq-layout h2 { max-width: 9ch; }.faq-layout h2 span { color: #9ce9f5; }
+.faq-list details, .faq-list details:first-child { border-color: #56647c; }
+.faq-list summary { min-height: 68px; color: var(--white); font-size: 1.05rem; }
+.faq-list summary:hover, .faq-list a { color: #9ce9f5; }
+.faq-list details p { color: var(--muted); }
+
+/* Submission page */
+.submission-intro { background: radial-gradient(ellipse at 80% 30%, #44345d, transparent 48%), var(--night); color: var(--white); }
+.submission-intro .text-link { color: #95ecf5; }
+.submission-shell { position: relative; }
+.submission-heading { grid-template-columns: minmax(0, 1fr) minmax(130px, 210px); }
+.submission-heading h1 { max-width: 13ch; font-size: clamp(2.8rem, 6vw, 5.6rem); }
+.submission-portrait { position: relative; height: 220px; align-self: end; }
+.submission-mascot { width: auto; height: 100%; object-fit: contain; }
+.submission-flame { position: absolute; width: 72px; bottom: -7px; right: 0; margin: 0; filter: none; }
+.steps li { border: 1px solid #ffffff42; border-radius: 8px; background: #202b53; }
+.categories-section { margin-block: 0; padding-block: clamp(60px, 7vw, 94px); }
+.category-grid { gap: 18px; }
+.category-card { border: 2px solid var(--category); border-radius: 6px; box-shadow: 0 14px 32px #161b2c10; }
+.category-number { font-size: .77rem; color: var(--paper-muted); margin-bottom: 20px; }
+.category-card h3 { font-size: 2.5rem; }.category-card dd { color: var(--ink); }
+.category-card .action { border-radius: 999px; }
+
+/* Institutional lock-up and navigation */
+.site-footer { border-top: 0; background: var(--navy); color: var(--white); }
+.footer-inner { display: grid; grid-template-columns: 1.4fr .6fr; padding-block: 70px; gap: 30px; }
+.footer-logo { width: 240px; }.footer-brand p { margin-top: 16px; }
+.footer-partners { width: min(100%, 320px); margin-top: 22px; border-radius: 999px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 24px; }
+.footer-links a:hover { color: var(--yellow); }.footer-contact .text-link { color: #b2f3fc; }
+
+@media (max-width: 1199px) {
+  .desktop-nav { display: none; }.mobile-nav { display: block; }
+}
+@media (max-width: 959px) {
+  :root { --header: 68px; }
+  .hero-grid { min-height: 600px; }
+  .competition-showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .competition-tile { min-height: 230px; }
+  .store-preview-layout { grid-template-columns: 1fr; }
+  .store-preview-head h2 { max-width: 16ch; }
+}
+@media (max-width: 759px) {
+  .journey-heading { display: block; margin-bottom: 30px; }.journey-heading p { margin-top: 12px; }
+  .journey-line--desktop { display: none; }.journey-line--mobile { display: block; }
+  .journey-list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 38px; }
+  .journey-stage, .journey-stage:nth-child(2), .journey-stage--finale {
+    grid-column: 1; grid-row: auto; grid-template-columns: 78px minmax(0, 1fr);
+    align-items: start; min-height: 160px; margin: 0; gap: 16px;
+  }
+  .journey-number { font-size: 5rem; }
+  .journey-content { padding-top: 7px; }
+  .journey-content h3 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
+  .journey-stage:nth-child(2) .journey-content { padding-block: 7px 22px; }
+  .journey-stage--finale .journey-content h3 { font-size: clamp(2.4rem, 6vw, 3.2rem); }
+  .journey-finale-art { grid-column: 2; width: 140px; height: 165px; justify-self: end; margin-top: 6px; }
+  .story-paper { grid-template-columns: 1fr; }.story-art { min-height: 260px; }.story-art-frame { height: 260px; }
+  .ticket-panel { grid-template-columns: 1fr; }
+  .ticket-stub { border-left: 0; border-top: 2px dashed #141b31a8; min-height: 185px; }
+  .ticket-stub::before, .ticket-stub::after { top: -17px; bottom: auto; }
+  .ticket-stub::before { left: -17px; }.ticket-stub::after { left: auto; right: -17px; }
+  .ticket-stub img { width: 95px; }
+  .faq-layout { grid-template-columns: 1fr; }.faq-layout h2 { max-width: none; }
+  .footer-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 599px) {
+  :root { --header: 64px; }
+  .hero-grid { min-height: 0; padding-block: 24px 64px; }
+  .hero-wordmark { width: min(100%, 315px); }
+  .hero-art { width: min(100%, 305px); aspect-ratio: 305 / 240; }
+  .hero-copy h1 { max-width: 12ch; font-size: clamp(2.9rem, 10.5vw, 4.2rem); }
+  .hero-actions { gap: 10px; }.hero-actions .action { width: 100%; }
+  .hero-endnote { display: none; }
+  .story-paper { padding: 26px; }.story-art { min-height: 0; }.story-art-frame { height: 220px; }
+  .story-art-frame img { height: 214px; }
+  .story-art-caption { position: static; max-width: 100%; margin-top: 12px; transform: none; text-align: center; font-size: 1.15rem; }
+  .story-rule { margin-top: 20px; }
+  .journey-stage, .journey-stage:nth-child(2), .journey-stage--finale { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; }
+  .journey-number { font-size: 4.25rem; white-space: nowrap; }.journey-content h3 { font-size: 2.1rem; }
+  .journey-content { padding: 20px; border-radius: 14px; }
+  .journey-content::before { top: 14px; bottom: 14px; width: 2px; }
+  .journey-content .stage-schedule { padding: 9px 11px; }
+  .competition-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .competition-tile { min-height: 190px; padding: 12px; }
+  .competition-tile strong { font-size: 1.8rem; }.competition-glyph { font-size: 7rem; }
+  .submission-portrait { position: absolute; height: 110px; top: 45px; right: 0; opacity: .85; pointer-events: none; }
+  .submission-portrait .submission-flame { display: none; }
+  .submission-heading h1 { max-width: 12ch; }.submission-heading p:not(.closed-label) { position: relative; z-index: 1; }
+  .store-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .store-preview-empty { display: block; min-height: 0; }
+  .footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-symbol { width: 44px; }.brand-strip { width: 152px; }
+  .header-actions { gap: 6px; }
+}
+@media (max-width: 350px) {
+  .header-actions .cart-link { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mascot { animation: mascot-float 5s ease-in-out infinite; }
+  @keyframes mascot-float { 50% { transform: translate(-50%, -7px); } }
+  @supports (animation-timeline: view()) {
+    .journey-line-draw { animation: journey-draw linear both; animation-timeline: view(block); animation-range: entry 0% exit 20%; }
+    .journey-stage { animation: journey-reveal linear both; animation-timeline: view(block); animation-range: entry 0% entry 100%; }
+    @keyframes journey-draw { to { stroke-dashoffset: 0; } }
+    @keyframes journey-reveal { from { opacity: .9; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+  @media (hover: hover) {
+    .competition-tile, .ticket-panel { transition: transform 220ms ease-out, box-shadow 220ms ease-out; }
+    .competition-tile:hover { transform: translateY(-4px) rotate(var(--tilt, 0deg)); box-shadow: 0 14px 26px #03081588; }
+    .ticket-panel:hover { transform: translateY(-3px); box-shadow: 0 26px 52px #030815aa; }
+    .home-page a.action { transition: transform 180ms ease-out, background-color 180ms ease-out, box-shadow 180ms ease-out; }
+    .home-page a.action:hover { transform: translateY(-3px); box-shadow: 0 8px 16px #03081555; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
