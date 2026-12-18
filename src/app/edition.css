@@ -1,0 +1,141 @@
+
+/* Attention editorial edition — home only */
+body:has(.edition-home) {
+  --navy: #121a29;
+  --night: #182335;
+  --panel: #202e41;
+  --white: #f5efdf;
+  --muted: #bec7d2;
+  --line: #3d4b5b;
+  --yellow: #ffd064;
+  --cyan: #9ddbd3;
+  background: var(--navy);
+}
+body:has(.edition-home) .brand-strip { display: none; }
+body:has(.edition-home) .site-header { background: #121a29; border-color: #354153; }
+body:has(.edition-home) .site-footer { background: #101725; }
+.edition-home .hero {
+  background: radial-gradient(ellipse at 77% 47%, #394752 0%, transparent 43%), #121a29;
+  border-bottom: 1px solid #415064;
+}
+.edition-home .hero::before { display: none; }
+.edition-home .hero-grid {
+  grid-template: "copy illustration" auto / minmax(0, 1fr) minmax(0, .92fr);
+  align-items: center;
+  gap: 24px;
+  padding-block: clamp(46px, 7vw, 106px);
+  text-align: left;
+}
+.edition-home .hero-copy h1 {
+  max-width: 11ch;
+  margin: 20px 0 22px;
+  font-size: clamp(3.15rem, 6.5vw, 6.7rem);
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+.edition-home .theme-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid #69756f;
+  border-radius: 3px;
+  color: #ffd064;
+  font-size: .8rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.edition-home .hero-art {
+  width: min(100%, 570px);
+  aspect-ratio: 1 / 1;
+  border: 1px solid #5a6975;
+  border-radius: 48% 48% 8px 8px;
+  background: repeating-linear-gradient(90deg, transparent 0 29px, #ffffff0a 30px 31px), #253644;
+  overflow: hidden;
+}
+.edition-home .portal-arch { inset: 10% 13% 8%; transform: none; border-radius: 50% 50% 4px 4px; box-shadow: none; background: radial-gradient(ellipse at 50% 70%, #ffe39b, #d99d46 55%, #8a5934); }
+.edition-home .hero-mascot { height: 85%; bottom: 5%; }
+.edition-home .hero-flame { inset: auto 6% 6% auto; }
+.edition-home .event-facts { justify-content: flex-start; }
+.edition-home .hero-actions { margin-top: 24px; }
+.edition-home .action { border-radius: 4px; }
+.edition-home .story-paper {
+  border: 0;
+  border-left: 3px solid var(--yellow);
+  border-radius: 0;
+  background: #1c2939;
+  color: var(--white);
+  box-shadow: none;
+  padding: clamp(24px, 4vw, 52px);
+}
+.edition-home .story-paper p:not(.paper-label) { color: var(--muted); }
+.edition-home .paper-label { background: transparent; color: var(--yellow); padding: 0; letter-spacing: .12em; text-transform: uppercase; }
+.edition-home .paper-art { background: none; }
+.edition-home .paper-art::before { border-color: #75827b; }
+.edition-home .timeline { gap: 18px; }
+.edition-home .timeline li {
+  padding: 22px 16px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--stage-color, var(--cyan));
+  border-radius: 4px;
+  background: #1c2939;
+}
+.edition-home .timeline li::before { display: none; }
+.edition-home .competition-section { background: #1a2636; border-color: var(--line); }
+.edition-home .competition-inner { display: block; }
+.edition-home .competition-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 24px;
+}
+.edition-home .competition-card {
+  min-height: 138px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--category);
+  border-radius: 4px;
+  background: #223144;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+.edition-home .competition-card:hover { transform: translateY(-4px); background: #304257; }
+.edition-home .competition-card span { color: var(--category); font-size: .8rem; }
+.edition-home .competition-card h3 { overflow-wrap: anywhere; }
+.edition-home .ticket-panel {
+  border: 1px solid #aa8541;
+  border-radius: 4px;
+  background: #ffd064;
+  color: #1c2634;
+  box-shadow: none;
+}
+.edition-home .ticket-panel .ticket-label, .edition-home .ticket-panel h2 + p,
+.edition-home .ticket-panel dt, .edition-home .ticket-panel dd { color: #293446; }
+.edition-home .ticket-panel .action--ticket { background: #182335; color: #fff5df; }
+.edition-home .faq-list details { padding-inline: 10px; }
+@media (max-width: 959px) {
+  .edition-home .competition-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 699px) {
+  .edition-home .hero-grid {
+    grid-template: "copy" auto "illustration" auto / minmax(0, 1fr);
+    padding-block: 32px 24px;
+    gap: 20px;
+  }
+  .edition-home .hero-copy h1 { font-size: clamp(2.9rem, 12vw, 4.2rem); margin: 14px 0; }
+  .edition-home .hero-art { width: min(100%, 360px); aspect-ratio: 1.15 / 1; }
+  .edition-home .hero-mascot { height: 88%; }
+  .edition-home .competition-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .edition-home .timeline { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .edition-home .competition-card { min-height: 105px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edition-home *, .edition-home *::before, .edition-home *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
