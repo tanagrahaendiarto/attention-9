@@ -41,6 +41,7 @@ async function newPage() {
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
   page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => { if (message.type() === "error") console.error("BROWSER CONSOLE:", message.text()); });
   return page;
 }
 async function login(page, address) {
@@ -174,7 +175,12 @@ try {
   assert.equal(await customer.getByLabel("Bukti pembayaran", { exact: false }).isDisabled(), true);
   await buyer.getByLabel("Bukti pembayaran", { exact: false }).setInputFiles("public/attention-motif.png");
   await buyer.getByRole("button", { name: "Kirim bukti" }).click();
-  await buyer.getByText("Bukti pembayaran diterima. Panitia akan memeriksanya.", { exact: true }).waitFor();
+  try {
+    await buyer.getByText("Bukti pembayaran diterima. Panitia akan memeriksanya.", { exact: true }).waitFor({ timeout: 8000 });
+  } catch (error) {
+    console.error("PROOF ALERTS:", await buyer.locator('[role="alert"]').allInnerTexts());
+    throw error;
+  }
   assert.equal((await order()).payment_status, "WAITING_VERIFICATION");
   const proof = await ok(service.from("payment_proofs").select("*").eq("order_id", created.id).eq("status", "PENDING").single());
   assert.notEqual((await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/payment-proofs/${proof.storage_path}`)).status, 200);
