@@ -197,8 +197,9 @@ try {
   await staff.getByRole("button", { name: "Tandai sedang diproses" }).waitFor();
   assert.equal((await order()).payment_status, "PAID");
   await staff.getByRole("button", { name: "Tandai sedang diproses" }).click();
+  await staff.getByRole("button", { name: "Tandai selesai" }).waitFor();
   await staff.getByRole("button", { name: "Tandai selesai" }).click();
-  await staff.getByRole("button", { name: "Tandai selesai" }).waitFor({ state: "hidden" });
+  await staff.getByText("Lunas · Selesai", { exact: true }).waitFor();
   assert.equal((await order()).order_status, "COMPLETED");
   await buyer.goto(`${enabledBase}/store/orders`);
   await buyer.getByLabel("Nomor pesanan", { exact: true }).fill(number);
