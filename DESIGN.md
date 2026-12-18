@@ -1,108 +1,147 @@
-# Panduan desain — Attention 9.0
+---
+name: Attention 9.0
+description: Mekarkeun Jiwa Ngasah Karya
+colors:
+  portal-navy: "#0b1228"
+  night-blue: "#111a38"
+  panel-blue: "#162247"
+  story-paper: "#fffbf2"
+  story-ink: "#141b31"
+  warm-white: "#f8f4ea"
+  attention-pink: "#ec369a"
+  attention-cyan: "#07c0e6"
+  attention-green: "#5be550"
+  attention-yellow: "#feb916"
+  attention-purple: "#9253c1"
+  action-teal: "#006f88"
+typography:
+  display:
+    fontFamily: "Boogaloo, system-ui, sans-serif"
+    fontSize: "clamp(2.75rem, 6vw, 6rem)"
+    fontWeight: 400
+    lineHeight: 1.05
+  body:
+    fontFamily: "Capriola, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.65
+rounded:
+  control: "12px"
+  panel: "24px"
+spacing:
+  one: "8px"
+  two: "16px"
+  three: "24px"
+  four: "32px"
+  five: "48px"
+components:
+  button-ticket:
+    backgroundColor: "{colors.attention-yellow}"
+    textColor: "{colors.story-ink}"
+    rounded: "999px"
+    padding: "12px 20px"
+  button-store:
+    backgroundColor: "{colors.action-teal}"
+    textColor: "{colors.warm-white}"
+    rounded: "{rounded.control}"
+    padding: "11px 20px"
+---
 
-**Status:** rujukan visual untuk implementasi · **Diperbarui:** 6 Desember 2026  
-**Pasangan dokumen:** `PRD_Attention_9.md` menjelaskan keputusan produk, alur, ruang lingkup, dan kriteria penerimaan. Dokumen ini menjelaskan tampilan dan interaksi. Jika ada perbedaan, ikuti PRD untuk alur dan data resmi, lalu empat layar final Stitch untuk komposisi visual.
+# Design System: Attention 9.0
 
-## 1. Bahan rujukan
+## Overview
 
-| Bahan | Lokasi | Gunakan untuk |
-| --- | --- | --- |
-| Empat layar final Stitch | `C:\Users\Tana Graha\Downloads\stitch_attention_9.0_landing_page.zip` | Komposisi beranda dan halaman karya, masing-masing desktop 1440 px serta mobile 390 px |
-| Aset resmi Attention | `stitch-reference/` | Logo, wordmark, maskot, api kuning, panduan logo, dan palet. Pakai file asli, jangan menggambar ulang |
-| Dua tangkapan Instagram Attention | `design-reference/instagram-attention-1.png` dan `design-reference/instagram-attention-2.png` | Suasana cerita, ilustrasi, kontras malam dan cahaya, energi tipografi. Abaikan tampilan browser di sekeliling karya |
-| Contoh detail perlombaan Seri X Art | `design-reference/seri-x-art-lomba.png` · https://seri-x-art.ormawaeksekutifpku.com/recruitment/oprec-perlombaan | Inspirasi pemisahan informasi lomba dari beranda. Attention memakai halaman penuh, bukan menyalin pop-up atau tampilannya |
-| Contoh cuplikan Angkasa Store | `design-reference/angkasa-store-slider.png` · https://ormawaeksekutifpku.com/ | Inspirasi slider produk dan tombol menuju toko eksternal **hanya jika store jadi**. Jangan menyalin warna atau identitas Angkasa |
-| Dokumen desain dari Stitch | `attention_9.0_design_system.md` di dalam ZIP | Rujukan token warna, tipografi, dan suasana. Abaikan instruksi lama tentang Daftar Lomba dan direktori komponen yang tidak ada |
+**Creative North Star: "Semai Karsa — panggung lembar cerita"**
 
-Di dalam ZIP, empat berkas HTML yang menjadi rujukan utama ada pada folder:
+Landing page dark-first: langit navy, portal maskot, rangkaian acara bernomor, lima kartu kompetisi berwarna, tiket fisik kuning, lalu merchandise dan FAQ pada surface gelap. Kartu Tentang memakai midnight indigo dengan teks terang dan portal maskot emas sebagai focal point. Warna cerah milik identitas Attention, bukan background pastel seluruh section. Toko operasional dan workspace panitia tetap mengutamakan keterbacaan tugas.
 
-1. `attention_9.0_landing_page_desktop_1440px/code.html`
-2. `attention_9.0_landing_page_mobile_390px/code.html`
-3. `attention_9.0_halaman_kumpulkan_karya_desktop_1440px/code.html`
-4. `attention_9.0_halaman_kumpulkan_karya_mobile_390px/code.html`
+Komposisi beranda dan halaman karya mengikuti empat layar final Google Stitch. HTML ekspor lokal dapat dirender, tetapi sejumlah gambar eksternalnya tidak tersedia; gunakan aset resmi lokal. Isi dan keputusan operasional berasal dari `src/content/attention.ts` serta brief redesign, bukan contoh teks sementara dalam HTML.
 
-Dua berkas `alternatif_hero_*` adalah eksplorasi sebelumnya. `konsep_opsional_bagian_store_merchandise_terpisah/code.html` tidak masuk beranda versi awal.
+**Key Characteristics:**
+- Logo, wordmark, maskot, dan api memakai gambar asli dari `stitch-reference/`.
+- CTA tiket berwarna kuning dan selalu menuju Floevent resmi.
+- Navy `#0b1228` menyatukan halaman; `#111a38` dan `#162247` memberi kedalaman tanpa pergantian warna drastis.
+- Kartu cerita memakai surface malam dengan kedalaman panel biru; tiket kuning menjadi focal point di bidang navy.
+- Form, katalog, dan dashboard memprioritaskan kejelasan serta kontras.
 
-## 2. Arah visual
+## Colors
 
-Kesan yang dicari adalah **memasuki dunia cerita Attention**: malam navy yang dalam, portal kuning hangat, lapisan ilustrasi seperti lembar cerita, logo warna-warni, dan maskot anak berambut biru yang menyambut. Api kecil kuning berfungsi sebagai penunjuk dan aksen pendamping. Desain harus terasa hidup dan khas Attention, tetapi tetap mudah dibaca serta cepat menunjukkan tindakan utama.
+Lima warna resmi ada di `stitch-reference/07-palet-warna.png`. Navy mendominasi landing page; kertas melapisi kebutuhan baca operasional.
 
-Pertahankan energi desain Stitch yang pertama. Perapian berarti mengatur hierarki dan ruang, bukan memudarkan semua warna atau mengganti portal/ilustrasi dengan kartu generik. Jangan menambah galeri tahun lalu.
+### Primary
+- **Kuning tiket** (`#feb916`): pembelian tiket dan cahaya portal.
+- **Navy portal** (`#0b1228`): background utama, pembuka, panggung lomba, merchandise, footer.
 
-### Hierarki perhatian
+### Secondary
+- **Pink** (`#ec369a`), **cyan** (`#07c0e6`), **hijau** (`#5be550`), **ungu** (`#9253c1`): penanda kategori, bukan teks isi panjang.
+- **Teal aksi** (`#006f88`): tombol operasional pada bidang terang.
 
-Pada hero: **identitas Attention dan maskot → tagline/informasi acara → Beli Tiket → jalur Kumpulkan Karya**. Pada halaman karya: **judul dan status pendaftaran → langkah singkat → kategori → juknis/form**. Elemen dekoratif tidak boleh lebih kuat daripada tindakan dan informasi tersebut.
+### Neutral
+- **Kertas cerita** (`#fffbf2`) dan **tinta** (`#141b31`): kartu karya dan form operasional, bukan kartu Tentang atau background section.
+- **Malam** (`#111a38`) dan **panel** (`#162247`): variasi surface yang dekat dengan navy utama.
+- **Putih hangat** (`#f8f4ea`): teks utama di layar gelap.
 
-## 3. Warna dan tipografi
+**The Ticket Rule.** Kuning menjadi isyarat utama untuk tiket, bukan warna umum seluruh tombol.
 
-Lima warna resmi dari aset `07-palet-warna.png`:
+## Typography
 
-| Warna | Kode | Peran utama |
-| --- | --- | --- |
-| Pink | `#EC369A` | Aksen kategori/ilustrasi |
-| Cyan | `#07C0E6` | Aksi sekunder, tautan, atau aksen kategori |
-| Hijau | `#5BE550` | Penanda kategori/tahap tertentu |
-| Kuning | `#FEB916` | Cahaya portal dan CTA utama tiket |
-| Ungu | `#9253C1` | Aksen kategori/ilustrasi |
+**Display Font:** Boogaloo, self-hosted melalui `next/font/local`.
+**Body Font:** Capriola, self-hosted melalui `next/font/local`.
 
-Token pendukung dari desain Stitch: navy `#0B1228`, permukaan navy muda `#111A38`–`#1E2D5C`, kertas hangat `#FFFBF2`, teks gelap `#141B31`, teks terang `#F8F4EA`. Token ini adalah keputusan antarmuka, bukan tambahan warna resmi brand.
+Boogaloo membawa energi poster festival; Capriola menjaga detail tenggat, kontak, form, dan data pesanan mudah dibaca. Wordmark resmi tetap gambar, bukan tulisan ulang.
 
-Gunakan aksen cerah dengan tujuan jelas. Hindari lima warna muncul sekaligus pada tiap kartu, garis, dan tombol. Kuning harus tetap menjadi isyarat kuat untuk tiket; cyan membedakan tindakan sekunder. Pastikan tulisan pada bidang cerah atau gelap tetap kontras.
+- **Display:** `clamp(2.75rem, 6vw, 6rem)`, line-height `1.05`, untuk judul pembuka.
+- **Body:** `1rem`, line-height `1.65`, lebar bacaan umumnya 55–67ch.
+- **Label:** sekitar `.85rem` untuk metadata singkat, tidak untuk paragraf.
 
-Logo dan tulisan Attention 9.0 memakai **aset gambar resmi**, bukan font yang meniru. Desain Stitch memakai Boogaloo untuk judul UI, Capriola untuk teks isi dan tombol, serta Courier Prime untuk metadata singkat. Itu rujukan gaya; utamakan keterbacaan di HP, khususnya untuk jadwal, tenggat, dan kontak. Hindari monospace kecil untuk paragraf panjang.
+## Layout
 
-## 4. Aset dan perlakuannya
+Shell maksimal `1240px` dengan gutter `clamp(20px, 4.2vw, 60px)`. Jarak antar bab memakai `clamp(66px, 9vw, 132px)`. Pada 1440px hero membagi copy dan portal; pada 390px urutannya logo, portal, tagline, informasi, tiket, toko, karya.
 
-- `01-maskot-utama.png`: maskot anak berambut biru dalam pose biasa.
-- `02-maskot-pose-hi.png`: pose menyapa untuk hero. Jangan ubah ekspresi atau kostumnya.
-- `03-api-kuning.png`: api kecil pendamping; jangan menggantikannya sebagai maskot utama.
-- `04-logo-simbol.png`, `05-logo-teks.png`, `06-logo-latar.png`, `08-tipografi-1.png`, `09-tipografi-2.png`: pilih sesuai latar dan proporsi; jangan meregangkan logo.
-- `07-palet-warna.png` dan `10-panduan-logo.png`: rujukan konsistensi, bukan konten yang harus ditampilkan di website.
+Navigasi desktop berganti menu `<details>` pada lebar di bawah 1200px. Rangkaian Acara mengikuti lintasan zig-zag pada desktop dan garis vertikal pada HP; angka 01–03 serta tenggat resmi tetap terbaca. Lima disiplin tampil lima kolom pada desktop, tiga pada tablet, dua pada HP. Halaman karya menampilkan satu kartu per baris pada HP. Toko memakai grid dua kolom di HP, empat pada desktop. Dashboard memakai sidebar pada desktop dan navigasi horizontal yang dapat digeser pada HP.
 
-Gunakan gambar lokal dari `stitch-reference/` untuk implementasi. HTML Stitch berisi gambar base64 dan beberapa URL gambar sementara; jangan jadikan itu sumber aset produksi. Optimalkan ukuran file tanpa merusak detail ilustrasi.
+## Elevation & Depth
 
-## 5. Beranda `/`
+Lapisan navy menciptakan kedalaman utama; cahaya portal dan satu tiket kuning menjadi aksen terbesar. Lembar cerita memakai bayangan lunak. Kartu merchandise di landing memakai panel navy dengan border halus; katalog dan dashboard operasional tetap mengutamakan tugas. Animasi portal dan gerak maskot mati saat `prefers-reduced-motion: reduce`.
 
-### Desktop
+## Shapes
 
-Susunan hero asimetris seperti layar final Stitch: identitas, tagline, informasi acara, dan tombol di kiri; portal serta maskot besar di kanan. Komposisi terasa lapang, dengan cahaya portal sebagai kedalaman, bukan blok gelap yang kosong. Bagian berikutnya mengalir: Tentang → Rangkaian Acara → ringkasan Lomba → Tiket → FAQ/kontak. Beri variasi antara permukaan navy dan kertas hangat agar perjalanan tidak berubah menjadi deretan kartu dengan bobot sama.
+Tiket memakai sudut kecil, garis perforasi, dua takik, bingkai dalam, dan tekstur cetak halus. Lembar cerita memakai sudut asimetris. Transisi antarbagian memakai lengkung pendek. Motif bunga background berasal dari potongan `06-logo-latar.png` dengan opacity rendah, bukan gambar panduan logo. Kontrol operasional memiliki radius `12px`; tombol tiket membulat penuh.
 
-### Mobile
+## Components
 
-Tumpuk logo, portal/maskot, tagline, informasi acara, tombol Beli Tiket, lalu link Kumpulkan Karya. Pertahankan maskot sebagai fokus, tetapi rapatkan jarak vertikal hero agar kedua jalur tindakan cepat terlihat pada HP pendek sekitar 360–390 px. Tombol tiket di header tetap mudah disentuh. Hindari scroll horizontal serta teks yang terpotong oleh ilustrasi.
+### Buttons
+- **Tiket:** kuning dengan teks navy; tautan eksternal membuka tab baru dengan `noopener noreferrer`.
+- **Karya:** cyan pucat dengan teks teal; label aksesibel menyebut kategori.
+- **Operasional:** teal gelap dengan teks putih dan tinggi sentuh minimal 44px.
+- **Disabled:** menjelaskan ketidaktersediaan tanpa membuka aksi.
 
-### Copy dan status
+### Cards / Containers
+- **Kategori karya:** kertas hangat, border mengikuti warna kategori, informasi tenggat dan PJ, tautan PDF terpisah dari formulir.
+- **Produk:** foto katalog nyata, nama dan harga resmi; showcase landing memakai panel navy. Empty state kecil bila katalog kosong.
+- **Admin:** bidang putih untuk tabel, statistik, serta form; navigasi berada di bidang navy.
 
-Beranda cukup menjelaskan acara secara singkat. Pendaftaran lomba disebut **ditutup** sekali pada ringkasan lomba; lima kategori tidak perlu menjadi lima kartu panjang di beranda. Tahap acara yang lewat, berlangsung, dan akan datang hanya diberi status sesuai data panitia. Jangan menampilkan tanggal, venue, harga, kuota, atau penampilan yang belum disetujui sebagai fakta.
+### Inputs / Fields
+- Form dan filter menggunakan bidang putih, garis netral, teks tinta, outline fokus 3px, serta status error dalam teks.
 
-## 6. Halaman `/kumpulkan-karya`
+### Navigation
+- Header sticky menampilkan logo resmi dan tiket; keranjang dapat diakses dari toko pada layar 320–350px.
+- Menu HP menutup dengan Escape; FAQ memakai `<details>` yang tetap bekerja tanpa JavaScript.
+- FAQ pada background malam memakai teks terang, divider tipis, dan tautan cyan.
 
-Halaman ini adalah tujuan khusus yang dapat dibagikan langsung kepada peserta terdaftar. Bagian atas memuat tombol kembali, status pendaftaran ditutup, judul, penjelasan singkat, dan tiga langkah. Lima kategori tampil sebagai kartu/daftar yang mudah dipindai. Setiap kategori punya ruang untuk tenggat, kontak PJ, juknis, dan formulir. Jaga pola warna dan tipografi yang sama dengan beranda, tetapi prioritaskan fungsi membaca dan memilih kategori.
+## Do's and Don'ts
 
-Pada HP, satu kategori per baris. Tautan juknis dan tombol submit harus terpisah dengan label yang jelas. Jika URL belum ada, tampilkan status “Juknis menyusul” atau “Form belum tersedia” tanpa tautan aktif. Jangan munculkan token placeholder teknis pada halaman yang akan dilihat publik.
+### Do:
+- **Do** pertahankan tagline resmi, tenggat 18 Desember 2026, kontak PJ, halaman PDF, dan Google Form di data sumber.
+- **Do** gunakan `https://floevent.id/tanangodinkk/attention-90/tickets` sebagai satu-satunya URL tiket.
+- **Do** bandingkan layout dengan `visual-review/stitch-*.png` dan pratinjau dark-first `visual-review/polish-*.png`; `after-*.png` ialah desain cream sebelum revisi.
+- **Do** bedakan tugas pengunjung tiket, peserta karya, pembeli merchandise, dan panitia.
+- **Do** pertahankan lima kartu kompetisi berwarna beserta rotasi, huruf besar, dan penomorannya.
 
-## 7. Store jika disetujui kemudian
+### Don't:
+- **Don't** reka tanggal, lokasi, harga, stok, sponsor, atau produk.
+- **Don't** salin gambar eksternal sementara dari ekspor Stitch atau gambar panduan logo sebagai konten.
+- **Don't** tampilkan form transaksi aktif tanpa konfigurasi dan persetujuan produksi.
+- **Don't** isi kartu Tentang atau satu section landing dengan cream atau pastel; batasi bidang terang pada tiket, portal maskot, dan aksen resmi.
 
-Jangan tampilkan store pada versi awal. Jika panitia menyetujui merchandise, buat bagian ringkas setelah Tiket: slider 3–5 produk yang sudah nyata dengan foto, nama, harga resmi, dan satu tombol **Kunjungi Store** menuju toko eksternal. Pertahankan gaya Attention. Tidak ada keranjang, pembayaran, atau checkout internal. Pada HP, item dapat digeser dan kontrolnya tetap terlihat.
-
-## 8. Interaksi dan motion
-
-- Masuk halaman: cahaya portal muncul lembut; logo dan konten mengikuti tanpa menunda tombol utama.
-- Scroll: perpindahan bagian ringan; gerak dekoratif tidak boleh mengganggu pembacaan atau performa HP.
-- Tombol dan menu: respons hover/fokus/tekan yang terlihat; menu HP dapat ditutup kembali; FAQ dapat dibuka dan ditutup.
-- Maskot: animasi lambai **ditunda**. Gerak melayang sangat halus boleh dipakai jika tidak memperlambat halaman.
-- Hormati `prefers-reduced-motion`: pengalaman tetap lengkap dan mudah digunakan tanpa animasi.
-
-Catatan motion, token desain, atau teks seperti “placeholder URL” adalah informasi untuk pembuat web. Jangan menaruh catatan tersebut di footer atau antarmuka publik.
-
-## 9. Pemeriksaan visual sebelum QC selesai
-
-1. Cocokkan empat tampilan final Stitch pada 1440 px dan 390 px, lalu periksa juga 360 px serta tablet.
-2. Logo, maskot, dan api kuning menggunakan aset asli dan tidak berubah bentuk.
-3. Hero HP masih menampilkan jalur tiket dan jalur peserta dengan cepat pada layar pendek.
-4. CTA tiket paling jelas; tombol submit hanya berada pada konteks peserta lomba.
-5. Tidak ada kartu, badge, atau outline berulang yang membuat semua informasi terasa sama penting.
-6. Tidak ada gambar hilang, teks terlalu kecil, scroll horizontal, atau placeholder teknis yang terlihat sebagai konten final.
-7. Store tetap tidak tampak sampai keputusan panitia dibuat.
-
-**Selanjutnya:** gunakan dokumen ini bersama `PRD_Attention_9.md` saat Build. Bila keputusan produk berubah, perbarui PRD dahulu lalu sesuaikan panduan desain dan implementasi.
+Referensi proses: `docs/redesign-plan.md`, `docs/redesign-design-system.md`, `docs/redesign-qa.md`. Panduan desain sebelum merchandise aktif disimpan di `docs/design-legacy.md`.

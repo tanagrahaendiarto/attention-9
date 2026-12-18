@@ -1,4 +1,4 @@
-import { attention } from "@/content/attention";
+import { getTicketUrl } from "@/lib/site";
 import { Icon } from "./icon";
 
 export function externalUrl(value: string | null, requirePage = false) {
@@ -26,7 +26,7 @@ type ExternalActionProps = {
 };
 
 export function ExternalAction({ url, label, unavailable, kind, compact, context }: ExternalActionProps) {
-  const href = externalUrl(url, kind === "ticket");
+  const href = externalUrl(url);
   const className = `action action--${kind}${compact ? " action--compact" : ""}`;
   const icon = kind === "ticket" ? "ticket" : "external";
   const accessibleLabel = context ? `${label}: ${context}` : label;
@@ -64,12 +64,16 @@ export function ExternalAction({ url, label, unavailable, kind, compact, context
 }
 
 export function TicketAction({ compact }: { compact?: boolean }) {
+  const url = getTicketUrl();
+  if (!externalUrl(url)) {
+    return <span className={`action action--ticket${compact ? " action--compact" : ""}`} aria-disabled="true"><Icon name="ticket" /> Tiket Segera Hadir</span>;
+  }
   return (
     <ExternalAction
       kind="ticket"
       label="Beli Tiket"
       unavailable="Tautan tiket belum tersedia"
-      url={attention.ticket.url}
+      url={url}
       compact={compact}
     />
   );

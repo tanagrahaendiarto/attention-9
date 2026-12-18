@@ -29,7 +29,7 @@ type AttentionContent = {
     stages: EventStage[];
   };
   ticket: {
-    url: string | null;
+    url: string;
     salesEnd: PendingText;
     price: PendingText;
     quota: PendingText;
