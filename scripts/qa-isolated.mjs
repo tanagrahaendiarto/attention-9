@@ -21,7 +21,7 @@ const env = {
 };
 const run = (command, args, overrides = {}) => execFileSync(command, args, { env: { ...env, ...overrides }, stdio: "inherit" });
 for (const name of ["fase-4-2", "checkout-safety", "admin-catalog-sales", "categories", "product-image-policy", "stock-integrity"]) {
-  run("psql", ["-X", "-v", "ON_ERROR_STOP=1", "-f", `supabase/tests/${name}.sql`], { PGDATABASE: local.DB_URL });
+  run("psql", ["-X", "-v", "ON_ERROR_STOP=1", "-f", `supabase/tests/${name}.sql`, local.DB_URL]);
   console.log(`PASS SQL ${name}`);
 }
 run("npm", ["run", "build"]);
