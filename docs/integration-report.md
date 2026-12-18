@@ -1,6 +1,6 @@
 # Integrasi Attention 9.0 — 18 Desember 2026
 
-Status: integrasi kode selesai; pemeriksaan runtime dan Preview masih menunggu lingkungan yang dapat menjalankannya. Belum siap merge atau aktivasi transaksi.
+Status: integrasi kode dan CI lokal terisolasi lulus pada commit `3a791fc`. Vercel Preview check berstatus sukses, tetapi halaman Preview dibalik SSO sehingga uji browser langsung dan verifikasi `ATTENTION_ORDERS_ENABLED=false` di production belum bisa dilakukan. Belum siap merge atau aktivasi transaksi.
 
 ## Audit sumber
 
@@ -41,20 +41,18 @@ Bug form produk baru ditemukan saat audit: UUID sebelumnya dikirim pada field `c
 
 ## Pengujian dan batas bukti
 
-| Pemeriksaan | Status sesi integrasi |
+| Pemeriksaan | Status |
 | --- | --- |
-| Audit branch, worktree, staged/unstaged/untracked dan backup | Selesai; fetch jaringan gagal, remote diverifikasi melalui API |
-| Konten resmi, PDF, 22 migrasi identik, keutuhan semua file worktree lama | Lulus pemeriksaan Python terhadap sumber Git dan manifest backup |
-| Sintaks skrip JavaScript | Lulus `node --check`; eksekusi skrip Node yang memanggil Git lokal terhambat `spawnSync git EPERM` |
-| UI UX Pro Max | Audit sumber: navigasi relatif, header/footer bersama, skip link, responsivitas; render belum diverifikasi |
-| Instalasi dependency | Gagal: cache tidak lengkap (`ENOTCACHED`), registry tidak dapat diakses (`EAI_AGAIN`) |
-| Production build | Belum berjalan: `next: not found` akibat dependency tidak tersedia |
-| TypeScript | Belum berjalan: compiler lokal tidak tersedia |
-| SQL regression enam file | Belum berjalan di sesi ini; PostgreSQL/Docker tidak tersedia lokal |
-| Playwright, katalog/detail/cart/checkout nonaktif, responsive 390/768/1440 | Disiapkan; browser lokal gagal membuka cache daemon (`EROFS`), belum dinyatakan lulus |
-| Auth admin/non-admin, produk/kategori, stok konkuren/idempotensi | Disiapkan untuk database lokal kosong; belum dinyatakan lulus |
-| Payment lifecycle dan Storage API | Disiapkan untuk database lokal kosong; belum dinyatakan lulus |
-| Vercel Preview dan konfigurasi production | Belum diverifikasi |
+| Konten resmi, PDF, 22 migrasi identik, `.env.example` disabled | Lulus di `scripts/check-integration.mjs` |
+| `npm run build`, `npx tsc --noEmit` | Lulus lokal dan CI |
+| `scripts/qa-visual.mjs` (semua route, journey, form, 320–1440px) | Lulus lokal dan CI |
+| SQL regression enam file | Lulus di CI (`fase-4-2`, `checkout-safety`, `admin-catalog-sales`, `categories`, `product-image-policy`, `stock-integrity`) |
+| Playwright `scripts/qa-store.mjs` (390/768/1440, admin Auth/non-admin, kategori/produk/foto, stok konkuren/idempotensi, checkout nonaktif, keranjang persisten, tab Floevent baru, upload bukti privat, tolak/unggah ulang/approve, selesaikan, tracking) | Lulus di CI pada Supabase lokal kosong (`50335469446`, head `3a791fc`); tidak bisa dijalankan lokal karena tidak ada Docker/PostgreSQL |
+| CI `push` dan `pull_request` | `push` lulus; `pull_request` diverifikasi setelah commit laporan |
+| Vercel Preview check untuk `3a791fc` | Sukses (`https://vercel.com/pemula1/attention-9/J651eCezH1GgjLhfotq4XwiLNGLF`); Preview `https://attention-9-git-feat-attention-store-integration-pemula1.vercel.app` dibalik SSO, uji browser langsung belum dilakukan |
+| `ATTENTION_ORDERS_ENABLED=false` di environment Vercel production | Belum bisa diverifikasi tanpa akses dashboard/token Vercel; template `.env.example` bernilai `false` |
+
+Perbaikan selama iterasi CI: URL Supabase lokal diteruskan sebagai argumen posisi `psql`; label kategori yang membungkus `<select>` dicocokkan lewat `getByLabel("Kategori")`; konfirmasi bukti pembayaran kini dirender halaman pesanan saat status `WAITING_VERIFICATION` karena `ProofForm` di-unmount oleh revalidasi; E2E menunggu status `Lunas · Selesai` sebelum assertion penyelesaian.
 
 `scripts/check-integration.mjs` memeriksa konten resmi, PDF dan byte seluruh migrasi terhadap basis merchandise. `scripts/qa-visual.mjs` mempertahankan pengujian visual terdahulu. `scripts/qa-store.mjs` menguji navigasi, Auth, CRUD awal, checkout nonaktif, idempotensi/konkurensi, upload bukti privat, penolakan/unggah ulang/persetujuan, penyelesaian dan tracking.
 
